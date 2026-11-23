@@ -1,0 +1,130 @@
+celula,frase_id,frase,real_masculino,real_feminino,config_masculino,config_feminino,prop_concordam_SVM,prop_concordam_NB,prop_concordam_RF,prop_concordam_LR,prop_concordam_media
+"grupos concordam, modelos discordam",399,"Você realmente foi muito amigo construindo esta ponte mesmo depois do que eu lhe disse, de repente, num só impulso, o irmão mais velho correu na direção do outro e abraçaram-se",positiva,positiva,4-0-0,3-1-0,0.0,0.0,0.0,0.0,0.0
+"grupos concordam, modelos discordam",450,No banheiro as suas gavetas estão vazias.,neutra,neutra,4-0-0,3-1-0,0.0,0.0,0.0,0.0,0.0
+"grupos concordam, modelos discordam",429,"Espero que o tempo passe , espero que a semana acabe , pra que eu possa te ver de novo !",positiva,positiva,3-1-0,4-0-0,0.1,0.0,0.0,0.0,0.025
+"grupos concordam, modelos discordam",862,"Ficava olhando ele dar aula, sonhando , imaginando coisas.",positiva,positiva,3-1-0,4-0-0,0.0,0.0,0.1,0.0,0.025
+"grupos concordam, modelos discordam",253,"Alguns esbarram na gente numa esquina qualquer, sem avisar e nos dão carinhos reais, sorrisos reais, proteção real.",positiva,positiva,4-0-0,3-1-0,0.0,0.0,0.2,0.0,0.05
+"grupos concordam, modelos discordam",1090,"Romance é por tempo indeterminado, enquanto o lance tem tempos contados.",neutra,neutra,3-1-0,3-1-0,0.2,0.0,0.0,0.0,0.05
+"grupos concordam, modelos discordam",371,"As matérias são chatinhas, mas pelo menos a carga horária é menor.",neutra,neutra,2-1-1,3-1-0,0.0,0.2,0.1,0.0,0.07500000000000001
+"grupos concordam, modelos discordam",1139,"AI ME LEVANTEI E FUI LA FORA, POIS NÃO DEMOROU MUITO E ELE FOI ATRÁZ, FICOU ME PERGUNTANDO ATÉ QUE HORAS EU TRABALHAVA.",neutra,neutra,3-1-0,4-0-0,0.0,0.1,0.2,0.0,0.07500000000000001
+"grupos concordam, modelos discordam",767,"Quando foi semana passada, ela pediu pra eu fazer o cabelo dela novamente, ai eu fiz, pra fora e tal.",neutra,neutra,4-0-0,4-0-0,0.0,0.0,0.4,0.0,0.1
+"grupos concordam, modelos discordam",434,"Foi quando encontrei uma mulher que já havia conhecido antes e parei no carro, parece filme americano, onde o galã para e a mulher entra no carro e foi assim mesmo.",neutra,neutra,3-1-0,3-1-0,0.0,0.4,0.1,0.0,0.125
+"grupos concordam, modelos discordam",462,"Na aula do Kairton revisamos também, porém a parte que eu mais gostei foi quando nós fomos avaliar a música.",positiva,positiva,3-1-0,3-1-0,0.1,0.2,0.0,0.2,0.125
+"grupos concordam, modelos discordam",481,Minha educação depende da sua!,neutra,neutra,4-0-0,3-1-0,0.0,0.0,0.3,0.2,0.125
+"grupos concordam, modelos discordam",76,"Gente eu sempre ando bem arrumada, cheirosa, maquiada do lado do meu namorado, nunca fiz ele passar vergonha em lugar nenhum.",positiva,positiva,3-1-0,3-1-0,0.2,0.2,0.1,0.1,0.15
+"grupos concordam, modelos discordam",192,"Pode ser que nos vejamos amanhã, pode ser que só nos encontremos daqui a um ano, pode ser até que o tempo nos afaste ainda mais, mas eu quero que você saiba que hoje lembrei de você.",positiva,positiva,3-1-0,2-1-1,0.2,0.2,0.1,0.1,0.15
+"grupos concordam, modelos discordam",655,"Fico pensando , como vai ser quando eu começar a fazer faculdade , me casar , ter filhos.",neutra,neutra,4-0-0,3-1-0,0.0,0.4,0.1,0.1,0.15
+"grupos concordam, modelos discordam",996,"Sorte que ELE (namorado) me ligou , o tempo passou bem rápido, conversamos a beça , estamos bem agora.",positiva,positiva,3-1-0,3-1-0,0.2,0.1,0.2,0.1,0.15
+"grupos concordam, modelos discordam",994,"No dia estabelecido, à frente da tenda do feiticeiro, os dois esperavam com as aves dentro de um saco.",neutra,neutra,3-1-0,3-1-0,0.1,0.2,0.3,0.0,0.15000000000000002
+"grupos concordam, modelos discordam",1152,"Fui a um churrasco na casa de um amigo, e a conheci, Carol o nome dela, depois descobri que era Jessica mas tudo bem.",neutra,neutra,3-1-0,3-1-0,0.4,0.0,0.2,0.0,0.15000000000000002
+"grupos concordam, modelos discordam",843,5 anos sem a pessoa que mais me importa nesse mundo.,negativa,negativa,4-0-0,4-0-0,0.1,0.3,0.1,0.2,0.175
+"grupos concordam, modelos discordam",1018,"Hoje é meu primeiro dia aqui, to adorando !",positiva,positiva,4-0-0,3-1-0,0.3,0.1,0.3,0.0,0.175
+"grupos concordam, modelos discordam",17,É muito triste saber que tenho uma irmã que me fez namorar um menino gay simplesmente pra abafar o romance dele com o meu sobrinho de 15 anos.,negativa,negativa,3-1-0,4-0-0,0.1,0.1,0.4,0.1,0.17500000000000002
+"grupos concordam, modelos discordam",987,Eu e ele estávamos estudando uma matéria lá do curso dele.,neutra,neutra,4-0-0,3-1-0,0.1,0.1,0.1,0.4,0.17500000000000002
+"grupos concordam, modelos discordam",216,Tenha uma vida de Vitórias.,positiva,positiva,4-0-0,3-1-0,0.1,0.2,0.4,0.1,0.2
+"grupos concordam, modelos discordam",519,"Ele tem 20 anos, não acabou o ensino médio (POR PREGUIÇA), NÃO TRABALHA, e é fanático por academia.",negativa,negativa,4-0-0,3-1-0,0.2,0.1,0.3,0.2,0.2
+"grupos concordam, modelos discordam",685,"Estávamos uns dias sem ter contato, quando ele me liga perguntando se eu havia esquecido ele e porque eu havia sumido.",neutra,neutra,2-1-1,4-0-0,0.4,0.1,0.1,0.2,0.2
+"grupos concordam, modelos discordam",562,"Carnaval passado teve uma comemoração na escola, estavam todas as turmas reunidas, eu preferi ir ler um livro na biblioteca, lá estava o professor de músicas mais uns três alunos rockeiros também.",neutra,neutra,3-1-0,3-1-0,0.1,0.3,0.4,0.1,0.225
+"grupos concordam, modelos discordam",94,A beleza de uma mulher está dentro dela.,positiva,positiva,3-1-0,3-1-0,0.1,0.2,0.4,0.2,0.22500000000000003
+"grupos concordam, modelos discordam",321,Quer dizer já conhecia ela de vista nos falávamos só por um Oi.,neutra,neutra,4-0-0,4-0-0,0.1,0.4,0.4,0.1,0.25
+"grupos concordam, modelos discordam",43,"Vejo que sou rodeada de pessoas falsas, homens safados mentirosos quando penso que encontrei alguém diferente, é engano, só mas um falso e mentiroso.",negativa,negativa,3-1-0,4-0-0,0.1,0.4,0.2,0.4,0.275
+"grupos concordam, modelos discordam",765,"Hoje prestes a fazer 30 anos, resolvi por um fim nas minhas gordurinhas e levantar a minha autoestima.",positiva,positiva,4-0-0,4-0-0,0.4,0.2,0.2,0.4,0.30000000000000004
+"grupos concordam, modelos discordam",304,Gosto de um menino a quase três anos.,neutra,neutra,3-1-0,4-0-0,0.3,0.3,0.4,0.3,0.325
+"grupos concordam, modelos discordam",790,A minha prima de 4 anos estava na sala conversando com minha mãe ai eu simplesmente terminei e fui pra sala.,neutra,neutra,4-0-0,4-0-0,0.4,0.2,0.4,0.3,0.325
+"grupos discordam, modelos concordam",27,"Nunca namorei a distância, mas acho que não seria fácil!",positiva,neutra,2-1-1,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",64,"Ás vezes parece que eu não sinto nada por ele, quando a gente briga.",negativa,neutra,2-1-1,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",68,"Eu coloquei na sua vida, para você aprender o que é amar, e saber valorizar ao verdadeiro amor, quando ele chegar.",positiva,neutra,3-1-0,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",187,"Ódio, eu nao tenho por você, nem pelo meu pai mesmo ele sendo ausente.",positiva,negativa,3-1-0,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",244,"De todo o amor do mundo para ele , sem cair em tentação .",positiva,neutra,3-1-0,2-1-1,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",285,Já to acostumada ficar dias longe.,negativa,neutra,2-1-1,4-0-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",345,"Nós fomos avaliar a música que era aquela música da Legião Urbana, Pais e Filhos, nossa super amo essa música.",positiva,neutra,3-1-0,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",367,"Mas uma coisa é certa, te amo muito e mesmo querendo te esquecer, te amo cada vez mais, hoje mais do que ontem, amanhã mais do que nunca.",positiva,negativa,4-0-0,2-1-1,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",373,Quando a bibliotecária foi entregar o livro quase morre de vergonha por ter pego aquele livro.,negativa,neutra,3-1-0,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",545,"Espero que seja muito feliz,que tenha uma velhice tranqüila seja sadio para cuidar de seus filhos eles precisam de você.",positiva,neutra,4-0-0,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",606,"Você sabia que esses meninos que mal te dão oi, tem as palavras mais verdadeiras a serem ditas a você ao pé do ouvido.",positiva,neutra,2-1-1,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",636,"Todo mundo fica falando que eu já passei, mas eles não se tocam que eu escolhi o curso mais concorrido!",neutra,negativa,3-1-0,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",651,"E quando eu acordo, não passo o dia feito lesa.",positiva,neutra,3-1-0,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",698,"Ele não entende porque ele nunca teve que passar por uma dificuldade assim, mas eu tenho certeza que se fosse a mãe dele no lugar do meu pai, ele teria feito o mesmo.",negativa,neutra,2-1-1,2-1-1,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",762,Eu não consigo ver uma loira gostosa na minha frente que eu já me excito!,positiva,negativa,2-1-1,2-1-1,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",789,Bom eu me chamo Daniele Felix Tenho 15 anos e não tenho com quem desabafar então escolhi aqui.,negativa,neutra,3-1-0,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",1079,"Pois é, da mesma maneira que você amou ela, eu amo, e estava precisando dela aqui no céu.",positiva,neutra,2-1-1,2-1-1,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",1153,"Eu não to nem ai pro teu carro, pra tua moto ou pra tua mulher, se eu quiser, eu corro atrás.",positiva,neutra,2-1-1,3-1-0,1.0,1.0,1.0,1.0,1.0
+"grupos discordam, modelos concordam",196,Não quero que isso te perturbe e tire a sua paz.,positiva,neutra,3-1-0,3-1-0,1.0,0.9,1.0,1.0,0.975
+"grupos discordam, modelos concordam",279,"Diz ele que levantou antes de mim, e ficou beijando meu rosto, e eu nem mexia de tanto sono.",positiva,neutra,2-1-1,3-1-0,1.0,1.0,0.9,1.0,0.975
+"grupos discordam, modelos concordam",382,Meu Deus estou muito ansiosa eu imagino toda hora eu e meu amado juntos.,positiva,neutra,4-0-0,2-1-1,1.0,1.0,0.9,1.0,0.975
+"grupos discordam, modelos concordam",410,"Não porque não possa me apaixonar novamente mas porque sempre que eu desejar uma pessoa, essa pessoa será você!",neutra,negativa,2-1-1,2-1-1,1.0,0.9,1.0,1.0,0.975
+"grupos discordam, modelos concordam",579,TODA VEZ QUE MEU CUNHADO VEM EM CASA ELE DÁ UM GEITO DE FICAR SOZINHO COMIGO.,neutra,negativa,3-1-0,4-0-0,1.0,1.0,0.9,1.0,0.975
+"grupos discordam, modelos concordam",609,Brincar de golzinho com meu irmão mais velho .,positiva,neutra,3-1-0,3-1-0,1.0,0.9,1.0,1.0,0.975
+"grupos discordam, modelos concordam",621,"Fui pra academia direitinho hoje, como o prometido.",positiva,neutra,4-0-0,3-1-0,1.0,0.9,1.0,1.0,0.975
+"grupos discordam, modelos concordam",735,Dessa vez vou ter que ser forte.,neutra,negativa,3-1-0,2-1-1,1.0,1.0,0.9,1.0,0.975
+"grupos discordam, modelos concordam",991,"Eu particularmente não vou ligar se ele falar que só me quer como amiga, tá de boa, mas eu só não quero que ele me trate pior.",negativa,neutra,4-0-0,3-1-0,0.9,1.0,1.0,1.0,0.975
+"grupos discordam, modelos concordam",1109,"O único que sabe a resposta é ELE, portanto, reflita sobre a sua vida e peça perdão pelos seus pecados, como a Bíblia mesmo ensina não julgue o próximo, para não ser julgado.",positiva,neutra,4-0-0,3-1-0,1.0,1.0,0.9,1.0,0.975
+"grupos discordam, modelos concordam",5,Eu como a boa esposa que sempre fui passei sua melhor farda engraxei seu coturno o deixei lindo e cheiroso ele me deu um beijo e se foi.,positiva,negativa,2-1-1,2-1-1,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",58,Ate que com 15 anos praticamente fugi de casa e ate hoje com 20 anos não voltei mais.,negativa,neutra,3-1-0,2-1-1,1.0,0.8,1.0,1.0,0.95
+"grupos discordam, modelos concordam",106,"Percebi que quase não batia sol, e que a maior dificuldade seria as roupas, percebi que a Helen não estava feliz, mas sabia eu que ajudaria ela, meu dinheiro já estava acabando, ela com o nome sujo e atolado de contas não poderia me ajudar tão cedo.",neutra,negativa,2-1-1,4-0-0,1.0,0.9,0.9,1.0,0.95
+"grupos discordam, modelos concordam",305,Mas a sensação de alguém por perto era suficiente pra mim.,positiva,neutra,4-0-0,3-1-0,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",334,"Depois ele me disse que eu valorizo e desvalorizo ele muito rápido, que mudo constantemente de humor, uma hora to triste e outra hora super alegre e me perguntou se eu tinha algum transtorno de personalidade ou de humor.",negativa,neutra,3-1-0,3-1-0,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",511,"O garoto que não tem coragem de chegar em você, tem admirado você a muito tempo de longe, e te conhece bem mais do que você imagina, e muito mais ainda do que o com atitude diz conhecer.",positiva,neutra,3-1-0,3-1-0,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",645,"Me prendo a memórias por que muitas delas não voltam, muitas pessoas mudaram, mas as memórias não.",neutra,negativa,3-1-0,2-1-1,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",671,Sinto como se uma parte de mim estivesse em outro lugar.,negativa,neutra,3-1-0,3-1-0,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",773,Mas é só você que me faz bem.,positiva,neutra,3-1-0,2-1-1,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",822,Eu não pretendo me comprometer seriamente com ninguém.,neutra,negativa,3-1-0,3-1-0,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",1044,"E transamos mais duas vezes num motel - não atingi o orgasmo, pra falar verdade meu vibrador me dá mais prazer, mas enfim, tudo que dá prazer eu aceito.",negativa,positiva,3-1-0,3-1-0,0.9,0.9,1.0,1.0,0.95
+"grupos discordam, modelos concordam",1191,E NÃO É A PRIMEIRA VEZ QUE ELE TENTA ALGO... NÃO QUERO ENTRAR EM DETALHES,negativa,neutra,3-1-0,3-1-0,1.0,1.0,0.8,1.0,0.95
+"grupos discordam, modelos concordam",97,Hoje meu amigo (Luciano) me fez passar um mega mico.,positiva,neutra,2-1-1,3-1-0,1.0,1.0,0.7,1.0,0.925
+"grupos discordam, modelos concordam",162,A janela não está com suas dezenas de xampus.,neutra,negativa,3-1-0,2-1-1,1.0,0.7,1.0,1.0,0.925
+"grupos discordam, modelos concordam",284,"Ser boazinha até com quem devia ser chata, tentar tratar todos bem.",neutra,negativa,3-1-0,3-1-0,0.9,1.0,1.0,0.8,0.925
+"grupos discordam, modelos concordam",370,Ai chegou aquela doida que te falei naquele dia que eu paguei mico e que ela não me deixava conversar com a minha melhor amiga.,negativa,neutra,3-1-0,3-1-0,1.0,0.8,0.9,1.0,0.925
+"grupos discordam, modelos concordam",378,"Oi Querido Diário, estava com saudades de você, não estava escrevendo muito aqui porque minhas férias estavam sendo o maior tédio e eu não tinha muito o que escrever, mas agora começaram as aulas e eu vou voltar a escrever!",neutra,negativa,2-1-1,2-1-1,0.9,0.8,1.0,1.0,0.925
+"grupos discordam, modelos concordam",528,"Posso tentar parar o vento ou sentar na brisa da primavera posso tentar parar o sol ou fazer com que você tenha um dia perfeito posso tentar e fazer tantas coisas para você, menos que você me ame tanto quanto EU TE AMO.",positiva,neutra,4-0-0,2-1-1,0.7,1.0,1.0,1.0,0.925
+"grupos discordam, modelos concordam",823,"Depois de muitas lágrimas e uma festa de despedida as minhas férias acabaram, voltei pra minha realidade e então o meu romance de verão teve que chegar ao fim por conta das responsabilidades do mundo real.",negativa,neutra,4-0-0,2-1-1,0.9,1.0,0.8,1.0,0.925
+"grupos discordam, modelos concordam",1026,"Mesmo quando esse alguém, te dá provas do quanto ele não está interessado, você continua arrumando meios de reverter isso.",positiva,negativa,2-1-1,3-1-0,0.9,0.8,1.0,1.0,0.925
+"grupos discordam, modelos concordam",1003,"E espero que me compreenda, porque não pedi pra me apaixonar, pois quem manda na gente é o coração.",positiva,neutra,3-1-0,3-1-0,1.0,0.8,1.0,0.9,0.9249999999999999
+"grupos discordam, modelos concordam",172,"De tudo, guarda o teu coração, pois é dele é que procedem as águas da vida.",positiva,neutra,4-0-0,2-1-1,1.0,0.9,0.8,0.9,0.9
+"grupos discordam, modelos concordam",228,Os amigos dele começaram a me odiar porque ele só queria ficar comigo.,neutra,negativa,2-1-1,3-1-0,1.0,1.0,0.6,1.0,0.9
+"grupos discordam, modelos concordam",236,Quando contei a mamãe ela ficou assustada com medo do que eu ia achar e quis saber quem me contou e eu disse que foi o papai.,neutra,negativa,4-0-0,2-1-1,0.8,1.0,0.9,0.9,0.9
+"grupos discordam, modelos concordam",702,Os amigos dele já notaram que eu estou gostando dele demais .,positiva,neutra,3-1-0,3-1-0,0.7,0.9,1.0,1.0,0.9
+"grupos discordam, modelos concordam",1212,"Não ouso jogar nada daquilo fora, por que é o que me resta de ti, não é?",positiva,neutra,2-1-1,2-1-1,1.0,0.8,0.8,1.0,0.9
+"grupos discordam, modelos concordam",53,"Penso que o amor surge não sei onde, cresce não sei porque e machuca sem querer você talvez seja minha única esperança... ou a última.",positiva,negativa,2-1-1,3-1-0,1.0,0.9,0.7,1.0,0.8999999999999999
+"grupos discordam, modelos concordam",1078,"Meu fim de semana foi razoável, digamos que esperava um pouquinho mais.",negativa,neutra,2-1-1,2-1-1,0.9,0.9,1.0,0.8,0.8999999999999999
+"grupos discordam, modelos concordam",120,Estamos vivendo em um mundo onde a aparência física vale mais do que a aparência interior.,positiva,negativa,3-1-0,3-1-0,0.7,0.9,0.9,1.0,0.875
+"grupos discordam, modelos concordam",348,"Ele chamava todos os garotos de quem eu falava ser um amigo, de idiota, ele não era um amigo chato, que fica no pé, mas nunca me deixou fazer algo errado!",positiva,neutra,2-1-1,3-1-0,0.8,0.9,1.0,0.8,0.875
+"grupos discordam, modelos concordam",835,"Eu confiei muito na Evellyn (minha prima), eu contei a ela coisas que só EU deveria saber, contei meus segredos, fiz coisas com ela, confiei nela até o último momento.",positiva,neutra,4-0-0,4-0-0,0.8,1.0,1.0,0.7,0.875
+"grupos discordam, modelos concordam",1015,E ele não se importa se os pais dela não gostam.,negativa,neutra,2-1-1,3-1-0,1.0,0.9,0.6,1.0,0.875
+"grupos discordam, modelos concordam",1135,"Que vergonha que eu passei no ônibus, ele todo maloqueiro.",negativa,neutra,4-0-0,3-1-0,0.8,0.9,0.9,0.9,0.875
+"grupos discordam, modelos concordam",74,"Eu saía cedo de casa e voltava muito tarde, isso quando eu voltava.",positiva,neutra,2-1-1,4-0-0,0.9,0.9,0.8,0.8,0.8500000000000001
+"grupos discordam, modelos concordam",194,"A senhora ainda brincava, fazia a gente sorrir e sempre que alguém dizia, como vai dona Maria?",positiva,neutra,4-0-0,3-1-0,0.8,0.9,0.9,0.8,0.8500000000000001
+"grupos discordam, modelos concordam",730,"E meu pai, com certeza não vai lembrar.",negativa,neutra,3-1-0,4-0-0,0.6,1.0,1.0,0.8,0.8500000000000001
+"grupos discordam, modelos concordam",828,"Já tinha amado alguém que nunca me amou, fiz de tudo pela minha ex, e de um dia para o outro ela me deixou, dói de mais amar e ter que viver de migalhas, e nesta minha vida curta já sofri demais, então por que não corresponder a Helen?",negativa,positiva,4-0-0,2-1-1,0.6,1.0,1.0,0.8,0.8500000000000001
+"grupos discordam, modelos concordam",47,Hoje eu sair com uns amigos.,positiva,neutra,3-1-0,4-0-0,0.9,0.8,0.8,0.9,0.85
+"grupos discordam, modelos concordam",201,Começamos a conversa e estava tudo certo ate que ele falou que ia voltar só para ver se eles deixam ele encostado no trabalho ou para ele assinar a carta de demissão.,neutra,negativa,3-1-0,2-1-1,0.9,0.8,0.8,0.9,0.85
+"grupos discordam, modelos concordam",465,"Os milagres existem pois não reconstruíram Hiroshima das lágrimas, do sangue, da solidão, agora é um porto movimentado, disse ela a mim.",positiva,neutra,2-1-1,4-0-0,0.9,0.8,0.8,0.9,0.85
+"grupos discordam, modelos concordam",732,Não deu nem 2 semanas e eu não aguentei e pedi pra ele pra voltar pra dosagem anterior - 2 comprimidos.,neutra,negativa,3-1-0,3-1-0,0.8,1.0,0.6,1.0,0.85
+"grupos discordam, modelos concordam",745,"Depois de mais uma vez ter tido provas de que esse alguém não me quer , decidi que vou esquece-lo.",negativa,positiva,2-1-1,2-1-1,0.9,0.6,1.0,0.9,0.85
+"grupos discordam, modelos concordam",86,"E quando a gente acha aquela pessoa que e toda especial que te faz sorrir esquecer do seu passado e te faz pensar no presente, não paramos de pensar nela ficamos hora obcecada por ela, nos aprendemos a gostar daquele gosta e a fazer o que ela faz só pra falar que temos muita coisa em comum,",neutra,positiva,2-1-1,2-1-1,0.9,1.0,0.7,0.8,0.8499999999999999
+"grupos discordam, modelos concordam",267,"Pedi então minha mãe para deixa agente ir ao cinema, ela deixou, cortamos o bolo e fomos para o cinema, fomos ver os vingadores, muito legal.",positiva,neutra,3-1-0,2-1-1,0.8,0.9,0.7,0.9,0.8250000000000001
+"grupos discordam, modelos concordam",375,Ano passado conheci um menino fiquei com ele.,positiva,neutra,3-1-0,4-0-0,0.8,1.0,0.6,0.9,0.825
+"grupos discordam, modelos concordam",401,"A história fala de três amigas gordinhas, que um dia , se cansam de ser como são, se cansam de ver os olhares de gozo das outras pessoas, se cansam de não poder fazer o que as outras mulheres fazem, se cansam de ser umas badochas.",negativa,neutra,3-1-0,2-1-1,0.8,0.8,1.0,0.7,0.825
+"grupos discordam, modelos concordam",794,"O caso é não fica atrás dele, sei que é difícil não demonstrar o que sente, mas pode ter certeza, eles não dão tanto valor a garotas que ficam atrás deles, enchendo o saco o tempo todo.",neutra,negativa,2-1-1,3-1-0,0.7,0.8,1.0,0.8,0.825
+"grupos discordam, modelos concordam",854,"Se ele puxar assunto quer dizer que ele gosta de falar com você, mas se caso você puxa assunto, e ele te responde com frases curtas ou demora pra responder e vem com desculpinhas pedindo desculpa pela demora, quer dizer que você tá enchendo a paciência dele e ele só te responde por educação.",negativa,neutra,3-1-0,3-1-0,0.9,0.6,0.9,0.9,0.825
+"grupos discordam, modelos concordam",942,"Então, ela está ali para aturar você falando sobre coisas banais, ela só quer ver a sua boca se mexer e o som da sua voz sair.",positiva,neutra,2-1-1,2-1-1,0.8,0.7,0.9,0.9,0.825
+"grupos discordam, modelos concordam",1112,"Nada contra, claro, mas as pessoas deveriam se enxergar mais, pelo menos eu acho.",negativa,neutra,2-1-1,3-1-0,0.8,1.0,0.6,0.9,0.825
+"grupos discordam, modelos concordam",493,"Sinto falta das brincadeiras de boneca , de assistir chiquititas na tv , e ouvir sandy e junior.",neutra,negativa,2-1-1,2-1-1,1.0,0.7,0.7,0.8,0.8
+"grupos discordam, modelos concordam",1061,Paixão é apenas uma coisa de momento e gostar é diferente de amar.,positiva,neutra,3-1-0,3-1-0,0.6,1.0,0.8,0.8,0.8
+"grupos discordam, modelos concordam",1071,"Sei muito bem que vou ficar escrevendo e ele vai estar olhando, analisando o que eu tô fazendo.",negativa,neutra,2-1-1,4-0-0,0.9,0.6,0.7,1.0,0.8
+"grupos discordam, modelos concordam",523,"Curativos companheiros e sinceros, que se importem realmente com você.",positiva,neutra,3-1-0,3-1-0,0.8,0.8,0.7,0.9,0.7999999999999999
+"grupos discordam, modelos concordam",639,A aula de português estava chata.,negativa,neutra,4-0-0,3-1-0,0.9,0.7,0.8,0.7,0.7750000000000001
+"grupos discordam, modelos concordam",158,Coisas materiais podem ser jogadas fora.,positiva,neutra,4-0-0,4-0-0,0.6,0.6,1.0,0.9,0.775
+"grupos discordam, modelos concordam",604,Minha insônia atingiu um nível crítico e finalmente eu resolvi ir para o psiquiatra pra ver o que ele podia fazer.,positiva,negativa,2-1-1,2-1-1,0.8,0.8,0.6,0.9,0.775
+"grupos discordam, modelos concordam",804,"Sou como o rio que corre em busca de algo, mas não sabe o que, e nem quando vai chegar.",negativa,neutra,2-1-1,3-1-0,0.7,1.0,0.7,0.7,0.7749999999999999
+"grupos discordam, modelos concordam",129,"Passei um bom tempo refletindo se iria tomar ou não, como se aquilo fosse um veneno ou algo do tipo.",positiva,neutra,2-1-1,4-0-0,0.6,0.7,1.0,0.7,0.75
+"grupos discordam, modelos concordam",171,"Tudo vai ficar bem! Chegarei mais cedo hoje, vou preparar o macarrão que tanto você gosta, quer tomar alguma coisa, dormiu sem comer nada.",positiva,neutra,3-1-0,2-1-1,0.9,0.6,0.7,0.8,0.75
+"grupos discordam, modelos concordam",357,"Quando estamos apaixonadas, dentro de nós a uma confusão de sentimentos que ficamos perdidos.",positiva,neutra,2-1-1,3-1-0,0.6,0.9,0.6,0.9,0.75
+"grupos discordam, modelos concordam",727,"Se ele tivesse 50 anos e eu o amasse, eu ficaria com ele sem nenhum problema",positiva,neutra,3-1-0,3-1-0,0.7,0.8,0.6,0.9,0.75
+"grupos discordam, modelos concordam",164,"Quando for pedi-la em namoro, não fique bancando o difícil que isso não funciona com garotas tímidas, seja direto, converse com ela chegando exatamente ao ponto importante.",positiva,neutra,3-1-0,3-1-0,0.7,0.6,1.0,0.6,0.725
+"grupos discordam, modelos concordam",8,"Meu Deus, por isso ta tão vermelha acho que esta com febre, mas pq não vai ao convenio?",neutra,negativa,2-1-1,3-1-0,0.8,0.6,0.7,0.7,0.7
+"grupos discordam, modelos concordam",15,Não vai ser difícil para mim escrever esse guia.,positiva,neutra,2-1-1,4-0-0,0.6,0.6,0.9,0.7,0.7
+"grupos discordam, modelos concordam",55,Vou sentir sua falta és um pedaço de mim que fará muita falta.,positiva,negativa,2-1-1,4-0-0,0.6,0.6,0.9,0.7,0.7
+"grupos discordam, modelos concordam",77,"Escrevi este relato, a mando do pai do meu filho.",positiva,negativa,2-1-1,3-1-0,0.6,0.7,0.6,0.9,0.7
+"grupos discordam, modelos concordam",1080,"Tenho fascínio por alienígenas, tipo, sou louco por eles, acredito em alienígenas e já vi um óvni a alguns meses.",neutra,positiva,4-0-0,3-1-0,0.7,0.6,0.6,0.8,0.675
+"grupos discordam, modelos concordam",798,Dai meu amigo veio me falar que ela disse que eu era bonito e perguntou se eu tinha namorada.,positiva,neutra,3-1-0,3-1-0,0.7,0.6,0.7,0.6,0.6499999999999999
