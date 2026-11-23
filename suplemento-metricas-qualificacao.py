@@ -13,7 +13,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.metrics import accuracy_score, precision_recall_fscore_support, f1_score
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support, f1_score, cohen_kappa_score
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dados/06-suplemento-qualificacao'
@@ -27,10 +27,13 @@ def analisar():
     paths = [ROOT / 'dados/03-resultados-empiricos/predicoes-completas.csv',
              ROOT / 'dados/03-resultados-empiricos/metricas-modelos-pareados.csv',
              ROOT / 'dados/02-logs-processados/mqd-1222-majoritarias.csv',
-             ROOT / 'fase2-dados-empiricos.ipynb', ROOT / 'fase3-dados-sinteticos.ipynb']
+             ROOT / 'fase2-dados-empiricos.ipynb', ROOT / 'fase3-dados-sinteticos.ipynb',
+             ROOT / 'dados/03-resultados-empiricos/metricas-folds-repeticoes.csv']
     hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     pred = pd.read_csv(paths[0])
-    certificado = pd.read_csv(paths[1]).set_index('modelo')
+    folds_rep = pd.read_csv(paths[5])
+    # predicoes-completas.csv é o primeiro sorteio de folds (semente 42)
+    certificado = folds_rep[folds_rep.semente == 42].set_index(['modelo', 'fold'])
     corpus = pd.read_csv(paths[2], sep='\t')
     mapping = {'negativa': -1, 'neutra': 0, 'positiva': 1}
     assert len(corpus) == 1222
@@ -73,7 +76,13 @@ def analisar():
                 # Empates da moda: menor código, regra explícita e determinística.
                 majoritaria = int(treino.mode().min())
                 base = np.full(len(teste), majoritaria)
+                c = certificado.loc[(modelo, fold)]
+                assert c.n == len(d)
+                np.testing.assert_allclose(accuracy_score(teste, previsao), c[f'acc_{grupo}'], rtol=0, atol=1e-12)
+                np.testing.assert_allclose(f1_score(teste, previsao, average='weighted', zero_division=0),
+                                           c[f'f1_{grupo}'], rtol=0, atol=1e-12)
                 folds.append(dict(modelo=modelo, grupo=grupo, fold=fold, n=len(d),
+                                  kappa_modelo_humano=cohen_kappa_score(teste, previsao),
                                   acuracia=accuracy_score(teste, previsao),
                                   f1_ponderado=f1_score(teste, previsao, average='weighted', zero_division=0),
                                   f1_macro=f1_score(teste, previsao, labels=LABELS, average='macro', zero_division=0),
@@ -88,13 +97,14 @@ def analisar():
         baseline_acuracia=('baseline_acuracia','mean'),
         baseline_f1_ponderado=('baseline_f1_ponderado','mean')).reset_index()
     resumo['ganho_acuracia_pp'] = 100*(resumo.acuracia_media-resumo.baseline_acuracia)
-    for r in resumo.itertuples():
-        c = certificado.loc[r.modelo]
-        for calculado, coluna in [(r.acuracia_media,f'acc_{r.grupo}_mean'),
-                                  (r.acuracia_dp,f'acc_{r.grupo}_std'),
-                                  (r.f1_ponderado_medio,f'f1_{r.grupo}_mean')]:
-            np.testing.assert_allclose(calculado, c[coluna], rtol=0, atol=1e-12)
+    # E3: κ entre os dois modelos do par, por fold, nos 10 sorteios
+    kappa_folds = folds_rep[['semente', 'modelo', 'fold', 'n', 'kappa_inter_modelos',
+                             'concordancia_inter_modelos']].copy()
+    for (modelo, fold), d in pred.groupby(['modelo', 'fold']):
+        np.testing.assert_allclose(cohen_kappa_score(d.pred_masculino, d.pred_feminino),
+                                   certificado.loc[(modelo, fold), 'kappa_inter_modelos'], rtol=0, atol=1e-12)
     tabelas = {'resumo-fidelidade-fonte':resumo, 'metricas-por-fold':folds,
+               'kappa-entre-modelos-por-fold':kappa_folds,
                'metricas-oof-reunidas':pd.DataFrame(pooled),
                'metricas-por-classe':pd.DataFrame(classes),
                'referencia-cruzada-exploratoria':pd.DataFrame(cruzadas)}
@@ -138,7 +148,7 @@ def analisar():
     manifest = {'python':sys.version,'pandas':pd.__version__,'numpy':np.__version__,
                 'sklearn':sklearn.__version__,'matplotlib':matplotlib.__version__,
                 'entradas_sha256':hashes,
-                'validacoes':'Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; médias e DP certificados reproduzidos a 1e-12.',
+                'validacoes':'Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; acurácia, F1 e κ entre modelos de cada fold da semente 42 reproduzidos a 1e-12 contra metricas-folds-repeticoes.csv.',
                 'sintetico':'Acurácia/F1 não recuperáveis dos resumos salvos; nenhum treinamento executado.'}
     (OUT/'verificacao.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf8')
     return tabelas
@@ -163,14 +173,14 @@ def notebook(tabelas):
 
 **Conclusão:** acurácia e F1 exigem rótulos de referência. Não exigem que esses rótulos sejam uma verdade objetiva incontestável. Aqui, os consensos majoritários de cada grupo são **referências operacionais distintas**. As métricas abaixo medem aderência à fonte anotativa correspondente; não validam o sentimento verdadeiro nem demonstram qual grupo está correto.
 
-Suplemento independente, produzido a partir das predições out-of-fold já salvas, sem novos treinamentos ou alteração dos resultados certificados. As tabelas e figuras estão incorporadas neste notebook e podem ser consultadas sem executar as células.
+Suplemento independente, produzido a partir das predições out-of-fold já salvas, sem novos treinamentos ou alteração dos resultados certificados. As tabelas por modelo e grupo usam o primeiro sorteio de folds (semente 42), o mesmo de `predicoes-completas.csv`; o κ entre modelos por fold traz os dez sorteios. As tabelas e figuras estão incorporadas neste notebook e podem ser consultadas sem executar as células.
 ''')
     md('''## O que a metodologia propõe
 
 1. A Fase 1 consolida anotações por grupo e obtém o MQD-1222.
-2. A Fase 2 treina dois modelos de cada algoritmo, cada um com os rótulos de um grupo, nos mesmos cinco folds (estratificação masculina, shuffle e seed 42). O TF-IDF é ajustado apenas no treino.
-3. A medida principal compara a concordância anotativa à preditiva: **Δκ = κ_anotativo − média dos κ_preditivos dos folds**. Δκ positivo indica redução da concordância segundo esse protocolo, sem estabelecer uma verdade externa.
-4. Acurácia e F1 ponderado já são calculados na célula 19 (índice começando em zero) da Fase 2, em relação à própria fonte, e exportados em `metricas-modelos-pareados.csv`.
+2. A Fase 2 treina dois modelos de cada algoritmo, cada um com os rótulos de um grupo, nos mesmos cinco folds (estratificação masculina), em dez sorteios de folds (sementes 42 a 51). O TF-IDF é ajustado apenas no treino.
+3. A medida principal compara a concordância anotativa à preditiva: **Δκ = κ_anotativo − κ_preditivo**, com κ_preditivo igual à média dos κ por fold em cada sorteio e, depois, à média dos dez sorteios. Δκ positivo indica redução da concordância segundo esse protocolo, sem estabelecer uma verdade externa.
+4. Acurácia e F1 ponderado já são calculados na célula 19 (índice começando em zero) da Fase 2, em relação à própria fonte, e exportados por fold em `metricas-folds-repeticoes.csv`.
 
 **Distinção para a banca:** concordância entre os dois modelos não é acurácia de classificação. As matrizes entre predições da Fase 2 são tabelas de contingência; as métricas de classificação comparam cada predição ao respectivo rótulo anotativo de teste.
 ''')
@@ -180,13 +190,13 @@ Suplemento independente, produzido a partir das predições out-of-fold já salv
 
 Valores entre 0 e 1. **F1 ponderado** é a média dos F1 por classe ponderada pelo suporte no teste, conforme a implementação original; F1 macro atribui o mesmo peso às três classes. DP é desvio-padrão amostral entre folds (ddof=1), não intervalo de confiança. `ganho_acuracia_pp` é a diferença descritiva para o baseline em pontos percentuais.
 
-As médias de acurácia e F1 ponderado e os DP de acurácia foram reconstruídos e comparados aos arquivos certificados com tolerância absoluta de 1e-12. O DP de F1 e F1 macro são acréscimos deste suplemento.
+A acurácia e o F1 ponderado de cada fold foram reconstruídos e comparados a `metricas-folds-repeticoes.csv` (semente 42) com tolerância absoluta de 1e-12. O DP de F1, o F1 macro e o κ entre modelo e referência humana são acréscimos deste suplemento.
 ''')
     table('resumo-fidelidade-fonte')
     pic('acuracia-f1-fontes')
     md('''## Baseline e limites da interpretação
 
-O baseline sempre prediz a classe majoritária **do treino de cada fold e grupo**, sem acessar os rótulos de teste. Empates são resolvidos pelo menor código de classe. **Todos os modelos ficam abaixo desse baseline em acurácia:** o baseline obtém 39,36% na referência masculina e 36,50% na feminina. As diferenças dos modelos ficam entre −3,44 e −1,47 pontos percentuais. Em contrapartida, todos superam o F1 ponderado do baseline (0,2223 e 0,1955, respectivamente). A diferença entre as conclusões decorre de as métricas avaliarem aspectos distintos da distribuição dos erros. São comparações descritivas; não há teste de superioridade neste suplemento.
+O baseline sempre prediz a classe majoritária **do treino de cada fold e grupo**, sem acessar os rótulos de teste. Empates são resolvidos pelo menor código de classe. A comparação com o baseline, em acurácia e em F1 ponderado, está na coluna `ganho_acuracia_pp` e nas colunas `baseline_*` da tabela principal. As duas métricas avaliam aspectos distintos da distribuição dos erros e podem levar a conclusões diferentes. São comparações descritivas; não há teste de superioridade neste suplemento.
 
 Uma acurácia próxima de 1/3, isoladamente, não permite concluir desempenho equivalente ao acaso: a distribuição de classes e a regra do baseline precisam ser consideradas. Tampouco a redução de κ prova que os modelos aprenderam diferenças substantivas de perspectiva; erros, instabilidade e distribuições marginais também podem afetar a concordância. As métricas de aderência complementam Δκ e recomendam cautela na interpretação substantiva.
 ''')
@@ -197,6 +207,11 @@ Mapeamento confirmado no código: −1 = negativa; 0 = neutra; 1 = positiva. As 
 ''')
     table('metricas-por-classe')
     table('metricas-por-fold')
+    md('''## κ entre os modelos do par, por fold
+
+κ de Cohen entre o modelo treinado com os rótulos masculinos e o treinado com os femininos, em cada fold dos dez sorteios. O κ_pred de um sorteio é a média dos seus cinco folds.
+''')
+    table('kappa-entre-modelos-por-fold')
     table('metricas-oof-reunidas')
     md('''## Referência cruzada — análise exploratória
 
@@ -215,13 +230,13 @@ Este suplemento não inventa valores sintéticos nem refaz os treinamentos. Para
 
 **Slide 2 — Aderência às fontes.** Usar a tabela principal e `acuracia-f1-fontes.png`; identificar média de cinco folds, F1 ponderado e DP. Não chamar a concordância entre predições de acurácia.
 
-**Slide 3 — Contexto e limites.** Usar `baseline-acuracia.png`. “Todos os modelos ficam abaixo da classe majoritária em acurácia, mas acima dela em F1 ponderado. Os valores modestos limitam a interpretação da amplificação como reprodução de perspectivas aprendidas.”
+**Slide 3 — Contexto e limites.** Usar `baseline-acuracia.png` e a comparação com a classe majoritária do treino, em acurácia e em F1 ponderado, conforme a tabela principal.
 
 **Slide 4 — Controle sintético.** “Há rótulos sintéticos de referência; acurácia/F1 não foram exportados no experimento certificado e não são recuperáveis de κ. O controle não representa compreensão semântica.”
 
 ## Rastreabilidade e definições
 
-Entradas: `predicoes-completas.csv`, `metricas-modelos-pareados.csv` e corpus `mqd-1222-majoritarias.csv`. Verificadas cobertura, unicidade, pareamento dos folds, alinhamento de rótulos/textos e reprodução dos valores certificados. Hashes SHA-256 e versões estão em `dados/06-suplemento-qualificacao/verificacao.json`.
+Entradas: `predicoes-completas.csv`, `metricas-folds-repeticoes.csv` e corpus `mqd-1222-majoritarias.csv`. Verificadas cobertura, unicidade, pareamento dos folds, alinhamento de rótulos/textos e reprodução dos valores certificados. Hashes SHA-256 e versões estão em `dados/06-suplemento-qualificacao/verificacao.json`.
 
 Definições: [acurácia — scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.accuracy_score.html) e [F1 — scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html). Ambos exigem `y_true`; a interpretação da referência depende do desenho do estudo.
 ''')
