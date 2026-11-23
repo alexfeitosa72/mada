@@ -1,9 +1,9 @@
 ================================================================================
-RELATÓRIO DE AMPLIFICAÇÃO DE VIÉS - MADA FASE 2
+RELATÓRIO DE AMPLIFICAÇÃO DAS DIVERGÊNCIAS - MADA FASE 2
 ================================================================================
 
-Data: 14/10/2026 16:51:03
-Seed: 42
+Data: 23/11/2026 15:46:05
+Sementes: 42 a 51 (10 sorteios de folds)
 K-Fold: 5
 N Amostras: 1222
 
@@ -11,44 +11,56 @@ N Amostras: 1222
 BASELINE
 --------------------------------------------------------------------------------
 
-Cohen_Kappa              : 0.7664
+Cohen_Kappa              : 0.7663
 Concordancia             : 0.8453
-Chi2                     : 1441.03
-p_value                  : 8.76e-311
-Cramers_V                : 0.7679
+Chi2                     : 1440.39
+p_value                  : 1.20e-310
+Cramers_V                : 0.7677
 N_amostras               : 1222
-Kappa_IC95_Lower         : 0.7362
-Kappa_IC95_Upper         : 0.7963
+Kappa_IC95_Lower         : 0.7355
+Kappa_IC95_Upper         : 0.7957
 
 --------------------------------------------------------------------------------
 AMPLIFICAÇÃO
 --------------------------------------------------------------------------------
 
-κ_anot: 0.7664
+κ_anot: 0.7663
 
 SVM:
-  κ_pred : 0.4945
-  Δκ        : +0.2719
-  Severidade: Restrito
-  Amplifica?: SIM
+  κ_pred : 0.6107 (média dos sorteios)
+  Δκ        : +0.1557
+  Δκ entre sorteios: mín. +0.1375, máx. +0.1800, dp 0.0124
+  Severidade: Nulo
+  Amplificação pontual?: SIM
 
 NB:
-  κ_pred : 0.4755
-  Δκ        : +0.2909
-  Severidade: Restrito
-  Amplifica?: SIM
+  κ_pred : 0.6206 (média dos sorteios)
+  Δκ        : +0.1457
+  Δκ entre sorteios: mín. +0.1267, máx. +0.1648, dp 0.0131
+  Severidade: Nulo
+  Amplificação pontual?: SIM
 
 RF:
-  κ_pred : 0.4526
-  Δκ        : +0.3138
-  Severidade: Restrito
-  Amplifica?: SIM
+  κ_pred : 0.6290 (média dos sorteios)
+  Δκ        : +0.1373
+  Δκ entre sorteios: mín. +0.0995, máx. +0.1724, dp 0.0198
+  Severidade: Nulo
+  Amplificação pontual?: SIM
 
 LR:
-  κ_pred : 0.5191
-  Δκ        : +0.2473
-  Severidade: Restrito
-  Amplifica?: SIM
+  κ_pred : 0.6580 (média dos sorteios)
+  Δκ        : +0.1083
+  Δκ entre sorteios: mín. +0.0797, máx. +0.1350, dp 0.0149
+  Severidade: Nulo
+  Amplificação pontual?: SIM
 
 ================================================================================
-[AVISO] 4/4 modelos amplificaram viés.
+
+EVIDÊNCIA INFERENCIAL (IC95% bootstrap das frases, média dos 10 sorteios)
+SVM: IC95% [+0.1197; +0.1929], AMPLIFICA
+NB: IC95% [+0.1094; +0.1833], AMPLIFICA
+RF: IC95% [+0.1018; +0.1738], AMPLIFICA
+LR: IC95% [+0.0718; +0.1467], AMPLIFICA
+
+4/4 modelos com evidência de amplificação.
+Nota: os intervalos condicionam-se às 1.222 frases e às predições observadas; o κ_anot é recalculado em cada reamostra.
