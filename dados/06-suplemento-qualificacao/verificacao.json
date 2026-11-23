@@ -1,18 +1,17 @@
 {
-  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
   "pandas": "2.3.0",
   "numpy": "2.3.0",
   "sklearn": "1.7.0",
   "matplotlib": "3.10.3",
   "entradas_sha256": {
-    "dados\\03-resultados-empiricos\\predicoes-completas.csv": "a44dad89e2b32418cd9ed67b5be7eef42596681f1e013ac9ca6ddf0dd6c6f25b",
-    "dados\\03-resultados-empiricos\\metricas-modelos-pareados.csv": "dbca7a963d4cb7da58309a944519128528929bc548db92eb0f0c6bbd710a6ef3",
-    "dados\\02-logs-processados\\mqd-1222-majoritarias.csv": "8d34459b50513f6334aac41f3998fb5a1115149d25660cb2306f705d2b4cfa17",
-    "fase2-dados-empiricos.ipynb": "ad2132afaa48b647a2885c2285acc6bcaa6c8ff3b226fbeab95748871ce5e390",
-    "fase3-dados-sinteticos.ipynb": "920fe670884827338538445040a73899a221c7226de315459cec662108088dfc",
-    "dados\\03-resultados-empiricos\\significancia-delta-kappa.csv": "a0a4e26a7fc74795f33c2a396a0f9d77f074e0f338faf104733c180e91970159",
-    "dados\\03-resultados-empiricos\\comparacao-bootstrap.csv": "7ffadf79ef18544d651093538e8ff6a309153aca1fbb946d38623923700e1af0"
+    "dados\\03-resultados-empiricos\\predicoes-completas.csv": "4d351e40384117377cdaed7c22c1b9fa3cdf35f06c7dfe21fe85f0bf5ee6a4d4",
+    "dados\\03-resultados-empiricos\\metricas-modelos-pareados.csv": "903e9b8d696488aaee3b8d62ab5bb77f5a624f32cbed6e36811eb4cd2bfab494",
+    "dados\\02-logs-processados\\mqd-1222-majoritarias.csv": "e3eff45cb823c0f107deb18d96410a6f027c3b5ec33263237459278c388bb2ab",
+    "fase2-dados-empiricos.ipynb": "853ea0489b6acf186a85452d7285a61648b774e6c909ff2f1fdf25667e408da4",
+    "fase3-dados-sinteticos.ipynb": "153fa0a4b447af9059ce1c808ce55a78eeceb034d85d5a89d3be342ce7190cb8",
+    "dados\\03-resultados-empiricos\\metricas-folds-repeticoes.csv": "87fa3ea5315b0286621258aa2c072357fdbb57c296fbe6bdad03527abdefb081"
   },
-  "validacoes": "Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; médias e DP certificados reproduzidos a 1e-12.",
+  "validacoes": "Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; acurácia, F1 e κ entre modelos de cada fold da semente 42 reproduzidos a 1e-12 contra metricas-folds-repeticoes.csv.",
   "sintetico": "Acurácia/F1 não recuperáveis dos resumos salvos; nenhum treinamento executado."
 }
