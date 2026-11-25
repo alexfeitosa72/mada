@@ -49,7 +49,7 @@ No VS Code, selecione o interpretador da `.venv` como kernel dos notebooks. Exec
 
 Médias: κ preditivo **0,490372** e Δκ **0,276025**. Os quatro IC95% bootstrap de Δκ permanecem integralmente acima de zero. O TF-IDF é ajustado nos dados de treinamento de cada fold; usa-se `StratifiedKFold` com cinco partições, `shuffle=True`, `random_state=42` e estratificação pelos rótulos masculinos.
 
-**Fase 3.** São 12 cenários `SynSA-XX` de 999 registros cada. Os 48 valores certificados de Δκ são positivos. Médias de Δκ: SVM **0,209214**, NB **0,200795**, RF **0,473822**, LR **0,193537**.
+**Fase 3.** São 12 cenários `SynSA-XX` de 999 registros cada, com 333 por classe nos dois grupos. Os 48 valores certificados de Δκ são positivos. Médias de Δκ nos 12 cenários, cada uma sobre 10 sorteios de *folds*: SVM **0,208050**, NB **0,199022**, RF **0,478017**, LR **0,188836**.
 
 **Fase 4.** Integra os resultados empíricos e sintéticos, reproduzindo oito valores consolidados de Δκ com quatro casas decimais, sem novos treinamentos.
 
