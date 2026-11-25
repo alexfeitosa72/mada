@@ -2,7 +2,7 @@
 RELATÓRIO DE AMPLIFICAÇÃO DE DIVERGÊNCIAS ANOTATIVAS - MADA FASE 3 (SINTÉTICO)
 ================================================================================
 
-Data: 23/11/2026 16:31:45
+Data: 25/11/2026 08:33:44
 Seed (geração e bootstraps): 42
 Sementes dos sorteios: 42 a 51 (10 sorteios de folds)
 K-Fold: 5
@@ -18,7 +18,7 @@ BASELINE (Anotadores Sintéticos):
   IC 95%           : [0.9759, 0.9940]
   Faixa L&K        : Almost Perfect
   Cramér's V       : 0.9850
-  χ²               : 1938.49
+  χ²               : 1938.47
   p-value          : 0.00e+00
 
 AMPLIFICAÇÃO DE DIVERGÊNCIAS ANOTATIVAS (Landis & Koch, 1977):
@@ -26,44 +26,44 @@ AMPLIFICAÇÃO DE DIVERGÊNCIAS ANOTATIVAS (Landis & Koch, 1977):
 κ_anot (anotadores): 0.9850
 
 SVM:
-  κ_pred       : 0.8502 (média dos sorteios)
+  κ_pred       : 0.8456 (média dos sorteios)
   Faixa L&K       : Almost Perfect
-  Δκ              : +0.1348
-  Δκ entre sorteios: mín. +0.1134, máx. +0.1581, dp 0.0150
-  IC 95% Δκ       : [+0.1209, +0.1500] (frases juntas, 10 sorteios)
+  Δκ              : +0.1394
+  Δκ entre sorteios: mín. +0.1221, máx. +0.1514, dp 0.0098
+  IC 95% Δκ       : [+0.1252, +0.1544] (frases juntas, 10 sorteios)
   Faixas perdidas : 0
   Severidade      : Nulo
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 NB:
-  κ_pred       : 0.8651 (média dos sorteios)
+  κ_pred       : 0.8694 (média dos sorteios)
   Faixa L&K       : Almost Perfect
-  Δκ              : +0.1198
-  Δκ entre sorteios: mín. +0.1082, máx. +0.1339, dp 0.0094
-  IC 95% Δκ       : [+0.1060, +0.1345] (frases juntas, 10 sorteios)
+  Δκ              : +0.1156
+  Δκ entre sorteios: mín. +0.0987, máx. +0.1360, dp 0.0104
+  IC 95% Δκ       : [+0.1020, +0.1296] (frases juntas, 10 sorteios)
   Faixas perdidas : 0
   Severidade      : Nulo
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 RF:
-  κ_pred       : 0.3046 (média dos sorteios)
+  κ_pred       : 0.3072 (média dos sorteios)
   Faixa L&K       : Fair
-  Δκ              : +0.6804
-  Δκ entre sorteios: mín. +0.6542, máx. +0.7397, dp 0.0241
-  IC 95% Δκ       : [+0.6620, +0.7002] (frases juntas, 10 sorteios)
+  Δκ              : +0.6778
+  Δκ entre sorteios: mín. +0.6191, máx. +0.7167, dp 0.0294
+  IC 95% Δκ       : [+0.6584, +0.6984] (frases juntas, 10 sorteios)
   Faixas perdidas : 3
   Severidade      : Acentuado
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 LR:
-  κ_pred       : 0.8717 (média dos sorteios)
+  κ_pred       : 0.8714 (média dos sorteios)
   Faixa L&K       : Almost Perfect
-  Δκ              : +0.1133
-  Δκ entre sorteios: mín. +0.0980, máx. +0.1348, dp 0.0103
-  IC 95% Δκ       : [+0.0995, +0.1278] (frases juntas, 10 sorteios)
+  Δκ              : +0.1136
+  Δκ entre sorteios: mín. +0.1041, máx. +0.1316, dp 0.0094
+  IC 95% Δκ       : [+0.1000, +0.1280] (frases juntas, 10 sorteios)
   Faixas perdidas : 0
   Severidade      : Nulo
   Amplifica?      : SIM
@@ -76,55 +76,55 @@ DATASET: SynSA-90
 
 BASELINE (Anotadores Sintéticos):
   Cohen κ          : 0.8498
-  IC 95%           : [0.8220, 0.8769]
+  IC 95%           : [0.8218, 0.8769]
   Faixa L&K        : Almost Perfect
   Cramér's V       : 0.8499
-  χ²               : 1443.07
-  p-value          : 3.16e-311
+  χ²               : 1443.06
+  p-value          : 3.17e-311
 
 AMPLIFICAÇÃO DE DIVERGÊNCIAS ANOTATIVAS (Landis & Koch, 1977):
 
 κ_anot (anotadores): 0.8498
 
 SVM:
-  κ_pred       : 0.5730 (média dos sorteios)
+  κ_pred       : 0.5816 (média dos sorteios)
   Faixa L&K       : Moderate
-  Δκ              : +0.2768
-  Δκ entre sorteios: mín. +0.2545, máx. +0.3105, dp 0.0180
-  IC 95% Δκ       : [+0.2428, +0.3125] (frases juntas, 10 sorteios)
+  Δκ              : +0.2683
+  Δκ entre sorteios: mín. +0.2355, máx. +0.2845, dp 0.0150
+  IC 95% Δκ       : [+0.2342, +0.3049] (frases juntas, 10 sorteios)
   Faixas perdidas : 2
   Severidade      : Amplo
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 NB:
-  κ_pred       : 0.6000 (média dos sorteios)
-  Faixa L&K       : Moderate
-  Δκ              : +0.2499
-  Δκ entre sorteios: mín. +0.2369, máx. +0.2696, dp 0.0092
-  IC 95% Δκ       : [+0.2154, +0.2863] (frases juntas, 10 sorteios)
-  Faixas perdidas : 2
-  Severidade      : Amplo
+  κ_pred       : 0.6077 (média dos sorteios)
+  Faixa L&K       : Substantial
+  Δκ              : +0.2422
+  Δκ entre sorteios: mín. +0.2126, máx. +0.2686, dp 0.0175
+  IC 95% Δκ       : [+0.2079, +0.2787] (frases juntas, 10 sorteios)
+  Faixas perdidas : 1
+  Severidade      : Restrito
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 RF:
-  κ_pred       : 0.2171 (média dos sorteios)
+  κ_pred       : 0.2122 (média dos sorteios)
   Faixa L&K       : Fair
-  Δκ              : +0.6327
-  Δκ entre sorteios: mín. +0.6152, máx. +0.6510, dp 0.0111
-  IC 95% Δκ       : [+0.6000, +0.6663] (frases juntas, 10 sorteios)
+  Δκ              : +0.6376
+  Δκ entre sorteios: mín. +0.6054, máx. +0.6768, dp 0.0288
+  IC 95% Δκ       : [+0.6056, +0.6709] (frases juntas, 10 sorteios)
   Faixas perdidas : 3
   Severidade      : Acentuado
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 LR:
-  κ_pred       : 0.6168 (média dos sorteios)
+  κ_pred       : 0.6179 (média dos sorteios)
   Faixa L&K       : Substantial
-  Δκ              : +0.2331
-  Δκ entre sorteios: mín. +0.2134, máx. +0.2586, dp 0.0170
-  IC 95% Δκ       : [+0.1991, +0.2693] (frases juntas, 10 sorteios)
+  Δκ              : +0.2319
+  Δκ entre sorteios: mín. +0.1872, máx. +0.2665, dp 0.0261
+  IC 95% Δκ       : [+0.1980, +0.2681] (frases juntas, 10 sorteios)
   Faixas perdidas : 1
   Severidade      : Restrito
   Amplifica?      : SIM
@@ -198,55 +198,55 @@ DATASET: SynSA-60
 
 BASELINE (Anotadores Sintéticos):
   Cohen κ          : 0.3994
-  IC 95%           : [0.3539, 0.4458]
+  IC 95%           : [0.3538, 0.4459]
   Faixa L&K        : Fair
   Cramér's V       : 0.3994
-  χ²               : 318.73
-  p-value          : 9.85e-68
+  χ²               : 318.74
+  p-value          : 9.81e-68
 
 AMPLIFICAÇÃO DE DIVERGÊNCIAS ANOTATIVAS (Landis & Koch, 1977):
 
 κ_anot (anotadores): 0.3994
 
 SVM:
-  κ_pred       : 0.2532 (média dos sorteios)
+  κ_pred       : 0.2239 (média dos sorteios)
   Faixa L&K       : Fair
-  Δκ              : +0.1462
-  Δκ entre sorteios: mín. +0.1192, máx. +0.1874, dp 0.0199
-  IC 95% Δκ       : [+0.0928, +0.2016] (frases juntas, 10 sorteios)
+  Δκ              : +0.1755
+  Δκ entre sorteios: mín. +0.1530, máx. +0.1972, dp 0.0128
+  IC 95% Δκ       : [+0.1215, +0.2317] (frases juntas, 10 sorteios)
   Faixas perdidas : 0
   Severidade      : Nulo
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 NB:
-  κ_pred       : 0.2428 (média dos sorteios)
+  κ_pred       : 0.2139 (média dos sorteios)
   Faixa L&K       : Fair
-  Δκ              : +0.1566
-  Δκ entre sorteios: mín. +0.1049, máx. +0.1907, dp 0.0255
-  IC 95% Δκ       : [+0.1042, +0.2107] (frases juntas, 10 sorteios)
+  Δκ              : +0.1855
+  Δκ entre sorteios: mín. +0.1467, máx. +0.2189, dp 0.0229
+  IC 95% Δκ       : [+0.1318, +0.2417] (frases juntas, 10 sorteios)
   Faixas perdidas : 0
   Severidade      : Nulo
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 RF:
-  κ_pred       : 0.1010 (média dos sorteios)
+  κ_pred       : 0.1046 (média dos sorteios)
   Faixa L&K       : Slight
-  Δκ              : +0.2984
-  Δκ entre sorteios: mín. +0.2741, máx. +0.3563, dp 0.0266
-  IC 95% Δκ       : [+0.2510, +0.3475] (frases juntas, 10 sorteios)
+  Δκ              : +0.2948
+  Δκ entre sorteios: mín. +0.2690, máx. +0.3129, dp 0.0154
+  IC 95% Δκ       : [+0.2456, +0.3438] (frases juntas, 10 sorteios)
   Faixas perdidas : 1
   Severidade      : Restrito
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 LR:
-  κ_pred       : 0.2605 (média dos sorteios)
+  κ_pred       : 0.2227 (média dos sorteios)
   Faixa L&K       : Fair
-  Δκ              : +0.1389
-  Δκ entre sorteios: mín. +0.1076, máx. +0.1733, dp 0.0208
-  IC 95% Δκ       : [+0.0856, +0.1935] (frases juntas, 10 sorteios)
+  Δκ              : +0.1767
+  Δκ entre sorteios: mín. +0.1507, máx. +0.1982, dp 0.0153
+  IC 95% Δκ       : [+0.1220, +0.2332] (frases juntas, 10 sorteios)
   Faixas perdidas : 0
   Severidade      : Nulo
   Amplifica?      : SIM
@@ -258,56 +258,56 @@ DATASET: SynSA-50
 --------------------------------------------------------------------------------
 
 BASELINE (Anotadores Sintéticos):
-  Cohen κ          : 0.2507
-  IC 95%           : [0.2041, 0.2986]
+  Cohen κ          : 0.2508
+  IC 95%           : [0.2040, 0.2986]
   Faixa L&K        : Fair
   Cramér's V       : 0.2508
-  χ²               : 125.63
-  p-value          : 3.35e-26
+  χ²               : 125.66
+  p-value          : 3.30e-26
 
 AMPLIFICAÇÃO DE DIVERGÊNCIAS ANOTATIVAS (Landis & Koch, 1977):
 
-κ_anot (anotadores): 0.2507
+κ_anot (anotadores): 0.2508
 
 SVM:
-  κ_pred       : 0.1356 (média dos sorteios)
+  κ_pred       : 0.1197 (média dos sorteios)
   Faixa L&K       : Slight
-  Δκ              : +0.1152
-  Δκ entre sorteios: mín. +0.0743, máx. +0.1499, dp 0.0243
-  IC 95% Δκ       : [+0.0626, +0.1705] (frases juntas, 10 sorteios)
+  Δκ              : +0.1310
+  Δκ entre sorteios: mín. +0.0980, máx. +0.1611, dp 0.0215
+  IC 95% Δκ       : [+0.0786, +0.1856] (frases juntas, 10 sorteios)
   Faixas perdidas : 1
   Severidade      : Restrito
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 NB:
-  κ_pred       : 0.1576 (média dos sorteios)
+  κ_pred       : 0.1200 (média dos sorteios)
   Faixa L&K       : Slight
-  Δκ              : +0.0932
-  Δκ entre sorteios: mín. +0.0635, máx. +0.1187, dp 0.0172
-  IC 95% Δκ       : [+0.0414, +0.1478] (frases juntas, 10 sorteios)
+  Δκ              : +0.1308
+  Δκ entre sorteios: mín. +0.1018, máx. +0.1514, dp 0.0155
+  IC 95% Δκ       : [+0.0782, +0.1850] (frases juntas, 10 sorteios)
   Faixas perdidas : 1
   Severidade      : Restrito
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 RF:
-  κ_pred       : 0.0803 (média dos sorteios)
+  κ_pred       : 0.0592 (média dos sorteios)
   Faixa L&K       : Slight
-  Δκ              : +0.1704
-  Δκ entre sorteios: mín. +0.1367, máx. +0.2155, dp 0.0290
-  IC 95% Δκ       : [+0.1215, +0.2213] (frases juntas, 10 sorteios)
+  Δκ              : +0.1916
+  Δκ entre sorteios: mín. +0.1562, máx. +0.2455, dp 0.0316
+  IC 95% Δκ       : [+0.1429, +0.2420] (frases juntas, 10 sorteios)
   Faixas perdidas : 1
   Severidade      : Restrito
   Amplifica?      : SIM
   Significativo?  : AMPLIFICA
 
 LR:
-  κ_pred       : 0.1447 (média dos sorteios)
+  κ_pred       : 0.1250 (média dos sorteios)
   Faixa L&K       : Slight
-  Δκ              : +0.1060
-  Δκ entre sorteios: mín. +0.0892, máx. +0.1404, dp 0.0145
-  IC 95% Δκ       : [+0.0528, +0.1616] (frases juntas, 10 sorteios)
+  Δκ              : +0.1257
+  Δκ entre sorteios: mín. +0.1107, máx. +0.1545, dp 0.0142
+  IC 95% Δκ       : [+0.0731, +0.1804] (frases juntas, 10 sorteios)
   Faixas perdidas : 1
   Severidade      : Restrito
   Amplifica?      : SIM
