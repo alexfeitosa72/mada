@@ -17,3 +17,6 @@ venv/
 # Histórico local do VS Code
 .lh/
 .lh/*
+
+# Configurações do editor
+.vscode/

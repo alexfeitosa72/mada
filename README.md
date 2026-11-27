@@ -76,7 +76,7 @@ Médias: κ_pred **0,629592** e Δκ **+0,136749**. Os quatro intervalos ficam a
 | Random Forest | +0,137326 | +0,113622 | 0,215 | 0,419 |
 | Regressão Logística | +0,108303 | +0,077015 | 0,224 | 0,192 |
 
-Nenhum classificador passa o limiar, e o Δκ das divisões sorteadas também é positivo. O teste mede a especificidade do recorte por gênero, e não a causa da divergência. Os arquivos na raiz de `dados/08-teste-de-permutacao/` são de uma execução anterior, com um único sorteio de *folds* por divisão, e ficam como registro; não são a fonte destes números.
+Nenhum classificador passa o limiar, e o Δκ das divisões sorteadas também é positivo. O teste mede a especificidade do recorte por gênero, e não a causa da divergência. A execução anterior, com um único sorteio de *folds* por divisão, está no histórico do repositório (commit `6f6f692`) e não é a fonte destes números.
 
 **Suplemento.** A partir das predições salvas, sem novos treinamentos, `dados/06-suplemento-qualificacao/` traz o desempenho de cada modelo contra os rótulos do próprio grupo, por gênero e por *fold* (semente 42 e os 10 sorteios), o κ entre os modelos por *fold*, o κ_pred de cada sorteio diante da fronteira de 0,60 de Landis e Koch, e as matrizes de contingência entre predições com o χ² e o V de Cramér nos 10 sorteios.
 
