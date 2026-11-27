@@ -20,6 +20,7 @@ OUT = ROOT / 'dados/06-suplemento-qualificacao'
 MODELOS = ['SVM', 'NB', 'RF', 'LR']
 GRUPOS = ['masculino', 'feminino']
 LABELS = [-1, 0, 1]
+LIMIAR_LK = 0.60  # fronteira entre as faixas moderada e substancial de Landis e Koch
 
 
 def analisar():
@@ -28,7 +29,8 @@ def analisar():
              ROOT / 'dados/03-resultados-empiricos/metricas-modelos-pareados.csv',
              ROOT / 'dados/02-logs-processados/mqd-1222-majoritarias.csv',
              ROOT / 'fase2-dados-empiricos.ipynb', ROOT / 'fase3-dados-sinteticos.ipynb',
-             ROOT / 'dados/03-resultados-empiricos/metricas-folds-repeticoes.csv']
+             ROOT / 'dados/03-resultados-empiricos/metricas-folds-repeticoes.csv',
+             ROOT / 'dados/03-resultados-empiricos/predicoes-repeticoes.csv']
     hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     pred = pd.read_csv(paths[0])
     folds_rep = pd.read_csv(paths[5])
@@ -103,8 +105,32 @@ def analisar():
     for (modelo, fold), d in pred.groupby(['modelo', 'fold']):
         np.testing.assert_allclose(cohen_kappa_score(d.pred_masculino, d.pred_feminino),
                                    certificado.loc[(modelo, fold), 'kappa_inter_modelos'], rtol=0, atol=1e-12)
+    # E8: κ_pred de cada sorteio (média dos cinco folds) diante da fronteira de 0,60
+    rep = pd.read_csv(paths[6])
+    assert sorted(rep.semente.unique()) == list(range(42, 52))
+    recalculado = (rep.groupby(['modelo', 'semente', 'fold'])
+                   .apply(lambda d: cohen_kappa_score(d.pred_masculino, d.pred_feminino), include_groups=False)
+                   .groupby(['modelo', 'semente']).mean())
+    pareados = pd.read_csv(paths[1]).set_index('modelo')
+    por_sorteio, limiar = [], []
+    for modelo in MODELOS:
+        d = folds_rep[folds_rep.modelo == modelo]
+        assert (d.groupby('semente').size() == 5).all()
+        k = d.groupby('semente')['kappa_inter_modelos'].mean()
+        assert len(k) == 10
+        np.testing.assert_allclose(k.to_numpy(), recalculado.loc[modelo].loc[k.index].to_numpy(), rtol=0, atol=1e-12)
+        np.testing.assert_allclose(k.mean(), pareados.loc[modelo, 'kappa_mean'], rtol=0, atol=1e-12)
+        abaixo = k[k < LIMIAR_LK]
+        por_sorteio += [dict(modelo=modelo, semente=int(s), kappa_pred=v, abaixo_060=bool(v < LIMIAR_LK))
+                        for s, v in k.items()]
+        limiar.append(dict(modelo=modelo, kappa_pred_medio=k.mean(), distancia_060=k.mean() - LIMIAR_LK,
+                           kappa_pred_min=k.min(), kappa_pred_max=k.max(), n_sorteios=len(k),
+                           n_sorteios_abaixo_060=len(abaixo),
+                           sementes_abaixo_060=' '.join(str(int(s)) for s in abaixo.index)))
     tabelas = {'resumo-fidelidade-fonte':resumo, 'metricas-por-fold':folds,
                'kappa-entre-modelos-por-fold':kappa_folds,
+               'kappa-pred-por-sorteio':pd.DataFrame(por_sorteio),
+               'kappa-pred-limiar-060':pd.DataFrame(limiar),
                'metricas-oof-reunidas':pd.DataFrame(pooled),
                'metricas-por-classe':pd.DataFrame(classes),
                'referencia-cruzada-exploratoria':pd.DataFrame(cruzadas)}
@@ -148,7 +174,7 @@ def analisar():
     manifest = {'python':sys.version,'pandas':pd.__version__,'numpy':np.__version__,
                 'sklearn':sklearn.__version__,'matplotlib':matplotlib.__version__,
                 'entradas_sha256':hashes,
-                'validacoes':'Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; acurácia, F1 e κ entre modelos de cada fold da semente 42 reproduzidos a 1e-12 contra metricas-folds-repeticoes.csv.',
+                'validacoes':'Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; acurácia, F1 e κ entre modelos de cada fold da semente 42 reproduzidos a 1e-12 contra metricas-folds-repeticoes.csv; κ_pred de cada um dos 10 sorteios recalculado de predicoes-repeticoes.csv e conferido a 1e-12 contra metricas-folds-repeticoes.csv, com a média igual a kappa_mean de metricas-modelos-pareados.csv.',
                 'sintetico':'Acurácia/F1 não recuperáveis dos resumos salvos; nenhum treinamento executado.'}
     (OUT/'verificacao.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf8')
     return tabelas
@@ -212,6 +238,12 @@ Mapeamento confirmado no código: −1 = negativa; 0 = neutra; 1 = positiva. As 
 κ de Cohen entre o modelo treinado com os rótulos masculinos e o treinado com os femininos, em cada fold dos dez sorteios. O κ_pred de um sorteio é a média dos seus cinco folds.
 ''')
     table('kappa-entre-modelos-por-fold')
+    md('''### κ_pred de cada sorteio e a fronteira de 0,60
+
+O κ_pred de cada sorteio é a média dos cinco κ por fold da tabela acima, recalculada a partir de `predicoes-repeticoes.csv` e conferida contra `metricas-folds-repeticoes.csv`; a média dos dez sorteios reproduz `kappa_mean` de `metricas-modelos-pareados.csv`. A segunda tabela conta, por classificador, os sorteios com κ_pred abaixo de 0,60, a fronteira entre as faixas moderada e substancial de Landis e Koch, e dá a distância do κ_pred médio a ela. A contagem é um recurso de leitura do deslocamento entre categorias, não um teste.
+''')
+    table('kappa-pred-por-sorteio')
+    table('kappa-pred-limiar-060')
     table('metricas-oof-reunidas')
     md('''## Referência cruzada — análise exploratória
 
@@ -236,7 +268,7 @@ Este suplemento não inventa valores sintéticos nem refaz os treinamentos. Para
 
 ## Rastreabilidade e definições
 
-Entradas: `predicoes-completas.csv`, `metricas-folds-repeticoes.csv` e corpus `mqd-1222-majoritarias.csv`. Verificadas cobertura, unicidade, pareamento dos folds, alinhamento de rótulos/textos e reprodução dos valores certificados. Hashes SHA-256 e versões estão em `dados/06-suplemento-qualificacao/verificacao.json`.
+Entradas: `predicoes-completas.csv`, `predicoes-repeticoes.csv`, `metricas-folds-repeticoes.csv`, `metricas-modelos-pareados.csv` e corpus `mqd-1222-majoritarias.csv`. Verificadas cobertura, unicidade, pareamento dos folds, alinhamento de rótulos/textos e reprodução dos valores certificados. Hashes SHA-256 e versões estão em `dados/06-suplemento-qualificacao/verificacao.json`.
 
 Definições: [acurácia — scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.accuracy_score.html) e [F1 — scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html). Ambos exigem `y_true`; a interpretação da referência depende do desenho do estudo.
 ''')
