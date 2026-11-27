@@ -164,6 +164,48 @@ def analisar():
                                   cramers_v_max=c.cramers_v.max(), cramers_v_dp=c.cramers_v.std(),
                                   chi2_medio=c.chi2.mean(), p_valor_max=c.p_valor.max(),
                                   cramers_v_semente42=c42.cramers_v, chi2_semente42=c42.chi2))
+    # Modelo contra humano por gênero e por fold nos 10 sorteios, com a mesma lógica da semente 42
+    metricas_folds = ['kappa_modelo_humano', 'acuracia', 'f1_ponderado', 'f1_macro',
+                      'baseline_acuracia', 'baseline_f1_ponderado']
+    ref42 = folds.set_index(['modelo', 'grupo', 'fold'])
+    folds_rep10 = []
+    for (semente, modelo), dados in rep.groupby(['semente', 'modelo']):
+        certificado_s = folds_rep[folds_rep.semente == semente].set_index(['modelo', 'fold'])
+        for grupo in GRUPOS:
+            for fold, d in dados.groupby('fold'):
+                teste, previsao = d[f'real_{grupo}'], d[f'pred_{grupo}']
+                treino = dados[dados.fold != fold][f'real_{grupo}']
+                majoritaria = int(treino.mode().min())
+                base = np.full(len(teste), majoritaria)
+                linha = dict(semente=int(semente), modelo=modelo, grupo=grupo, fold=int(fold), n=len(d),
+                             kappa_modelo_humano=cohen_kappa_score(teste, previsao),
+                             acuracia=accuracy_score(teste, previsao),
+                             f1_ponderado=f1_score(teste, previsao, average='weighted', zero_division=0),
+                             f1_macro=f1_score(teste, previsao, labels=LABELS, average='macro', zero_division=0),
+                             baseline_classe=majoritaria,
+                             baseline_acuracia=accuracy_score(teste, base),
+                             baseline_f1_ponderado=f1_score(teste, base, average='weighted', zero_division=0))
+                c = certificado_s.loc[(modelo, fold)]
+                np.testing.assert_allclose(linha['acuracia'], c[f'acc_{grupo}'], rtol=0, atol=1e-12)
+                np.testing.assert_allclose(linha['f1_ponderado'], c[f'f1_{grupo}'], rtol=0, atol=1e-12)
+                if semente == 42:
+                    o = ref42.loc[(modelo, grupo, fold)]
+                    for k in metricas_folds:
+                        np.testing.assert_allclose(linha[k], o[k], rtol=0, atol=1e-12)
+                folds_rep10.append(linha)
+    folds_rep10 = pd.DataFrame(folds_rep10)
+    assert len(folds_rep10) == 10 * len(MODELOS) * len(GRUPOS) * 5
+    por_sorteio_g = folds_rep10.groupby(['modelo', 'grupo', 'semente'])[metricas_folds].mean().sort_index()
+    resumo_rep = []
+    for modelo in MODELOS:
+        for grupo in GRUPOS:
+            s = por_sorteio_g.loc[(modelo, grupo)]
+            linha = dict(modelo=modelo, grupo=grupo, n_sorteios=len(s))
+            for k in metricas_folds:
+                linha.update({f'{k}_media': s[k].mean(), f'{k}_dp_sorteios': s[k].std(),
+                              f'{k}_min': s[k].min(), f'{k}_max': s[k].max()})
+            linha['ganho_acuracia_pp'] = 100 * (linha['acuracia_media'] - linha['baseline_acuracia_media'])
+            resumo_rep.append(linha)
     tabelas = {'resumo-fidelidade-fonte':resumo, 'metricas-por-fold':folds,
                'kappa-entre-modelos-por-fold':kappa_folds,
                'kappa-pred-por-sorteio':pd.DataFrame(por_sorteio),
@@ -172,6 +214,8 @@ def analisar():
                'predicoes-contingencia-media':cont_media,
                'predicoes-cramer-por-sorteio':cramer,
                'predicoes-cramer-resumo':pd.DataFrame(cramer_resumo),
+               'metricas-por-fold-repeticoes':folds_rep10,
+               'resumo-fidelidade-fonte-repeticoes':pd.DataFrame(resumo_rep),
                'metricas-oof-reunidas':pd.DataFrame(pooled),
                'metricas-por-classe':pd.DataFrame(classes),
                'referencia-cruzada-exploratoria':pd.DataFrame(cruzadas)}
@@ -231,7 +275,7 @@ def analisar():
     manifest = {'python':sys.version,'pandas':pd.__version__,'numpy':np.__version__,
                 'sklearn':sklearn.__version__,'matplotlib':matplotlib.__version__,
                 'entradas_sha256':hashes,
-                'validacoes':'Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; acurácia, F1 e κ entre modelos de cada fold da semente 42 reproduzidos a 1e-12 contra metricas-folds-repeticoes.csv; κ_pred de cada um dos 10 sorteios recalculado de predicoes-repeticoes.csv e conferido a 1e-12 contra metricas-folds-repeticoes.csv, com a média igual a kappa_mean de metricas-modelos-pareados.csv; matrizes de contingência entre predições somando 1222 em cada sorteio, com a da semente 42 idêntica à de predicoes-completas.csv.',
+                'validacoes':'Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; acurácia, F1 e κ entre modelos de cada fold da semente 42 reproduzidos a 1e-12 contra metricas-folds-repeticoes.csv; κ_pred de cada um dos 10 sorteios recalculado de predicoes-repeticoes.csv e conferido a 1e-12 contra metricas-folds-repeticoes.csv, com a média igual a kappa_mean de metricas-modelos-pareados.csv; matrizes de contingência entre predições somando 1222 em cada sorteio, com a da semente 42 idêntica à de predicoes-completas.csv; modelo contra humano por fold nos 10 sorteios com acurácia e F1 ponderado conferidos a 1e-12 contra metricas-folds-repeticoes.csv e a semente 42 idêntica a metricas-por-fold.csv.',
                 'sintetico':'Acurácia/F1 não recuperáveis dos resumos salvos; nenhum treinamento executado.'}
     (OUT/'verificacao.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf8')
     return tabelas
@@ -309,6 +353,12 @@ Para cada classificador e sorteio, a matriz 3 × 3 cruza a predição do modelo 
     table('predicoes-cramer-resumo')
     table('predicoes-cramer-por-sorteio')
     table('predicoes-contingencia-media')
+    md('''## Modelo contra humano nos dez sorteios
+
+As métricas por fold das seções anteriores usam a semente 42 e ficam como referência à qualificação. Aqui, a mesma conta é feita nos dez sorteios de folds (sementes 42 a 51): para cada sorteio, modelo, grupo e fold, o κ entre o modelo e os rótulos do próprio grupo, a acurácia, o F1 ponderado, o F1 macro e o baseline da classe majoritária do treino do fold. A acurácia e o F1 ponderado são conferidos contra `metricas-folds-repeticoes.csv` em todos os sorteios, e as linhas da semente 42 reproduzem `metricas-por-fold.csv`. O resumo dá, por modelo e grupo, a média dos dez sorteios (cada um a média dos seus cinco folds), o desvio entre sorteios e a faixa.
+''')
+    table('resumo-fidelidade-fonte-repeticoes')
+    table('metricas-por-fold-repeticoes')
     table('metricas-oof-reunidas')
     md('''## Referência cruzada — análise exploratória
 
