@@ -13,6 +13,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
+from scipy.stats import chi2_contingency
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support, f1_score, cohen_kappa_score
 
 ROOT = Path(__file__).resolve().parent
@@ -127,10 +129,49 @@ def analisar():
                            kappa_pred_min=k.min(), kappa_pred_max=k.max(), n_sorteios=len(k),
                            n_sorteios_abaixo_060=len(abaixo),
                            sementes_abaixo_060=' '.join(str(int(s)) for s in abaixo.index)))
+    # Matrizes de contingência entre predições e V de Cramér nos 10 sorteios.
+    # A matriz é a contagem média por célula (N = 1.222); χ² e V são calculados em
+    # cada sorteio e resumidos. Agrupar os sorteios multiplicaria o N por 10.
+    cont_sorteio, cramer = [], []
+    medias = {}
+    for modelo in MODELOS:
+        matrizes = []
+        for semente, d in rep[rep.modelo == modelo].groupby('semente'):
+            m = pd.crosstab(d.pred_masculino, d.pred_feminino).reindex(index=LABELS, columns=LABELS, fill_value=0)
+            assert m.to_numpy().sum() == len(corpus), (modelo, semente)
+            if semente == 42:
+                p42 = pred[pred.modelo == modelo]
+                m42 = pd.crosstab(p42.pred_masculino, p42.pred_feminino).reindex(index=LABELS, columns=LABELS, fill_value=0)
+                assert m.equals(m42), modelo
+            chi2, p, gl, _ = chi2_contingency(m)
+            n = int(m.to_numpy().sum())
+            cramer.append(dict(modelo=modelo, semente=int(semente), n=n, chi2=chi2, gl=int(gl), p_valor=p,
+                               cramers_v=np.sqrt(chi2 / (n * (min(m.shape) - 1)))))
+            cont_sorteio += [dict(modelo=modelo, semente=int(semente), pred_masculino=a, pred_feminino=b,
+                                  contagem=int(m.loc[a, b])) for a in LABELS for b in LABELS]
+            matrizes.append(m.to_numpy())
+        assert len(matrizes) == 10
+        medias[modelo] = np.mean(matrizes, axis=0)
+    cont_sorteio = pd.DataFrame(cont_sorteio)
+    cont_media = (cont_sorteio.groupby(['modelo', 'pred_masculino', 'pred_feminino'], sort=False)['contagem']
+                  .agg(contagem_media='mean', contagem_min='min', contagem_max='max').reset_index())
+    cramer = pd.DataFrame(cramer)
+    cramer_resumo = []
+    for modelo in MODELOS:
+        c = cramer[cramer.modelo == modelo]
+        c42 = c[c.semente == 42].iloc[0]
+        cramer_resumo.append(dict(modelo=modelo, cramers_v_medio=c.cramers_v.mean(), cramers_v_min=c.cramers_v.min(),
+                                  cramers_v_max=c.cramers_v.max(), cramers_v_dp=c.cramers_v.std(),
+                                  chi2_medio=c.chi2.mean(), p_valor_max=c.p_valor.max(),
+                                  cramers_v_semente42=c42.cramers_v, chi2_semente42=c42.chi2))
     tabelas = {'resumo-fidelidade-fonte':resumo, 'metricas-por-fold':folds,
                'kappa-entre-modelos-por-fold':kappa_folds,
                'kappa-pred-por-sorteio':pd.DataFrame(por_sorteio),
                'kappa-pred-limiar-060':pd.DataFrame(limiar),
+               'predicoes-contingencia-por-sorteio':cont_sorteio,
+               'predicoes-contingencia-media':cont_media,
+               'predicoes-cramer-por-sorteio':cramer,
+               'predicoes-cramer-resumo':pd.DataFrame(cramer_resumo),
                'metricas-oof-reunidas':pd.DataFrame(pooled),
                'metricas-por-classe':pd.DataFrame(classes),
                'referencia-cruzada-exploratoria':pd.DataFrame(cruzadas)}
@@ -166,6 +207,22 @@ def analisar():
     fig.text(.5,.015,'Mesmos folds; baseline definido somente pelos rótulos do treino. Comparação descritiva, sem teste de superioridade.',ha='center',fontsize=10)
     fig.tight_layout(rect=(0,.06,1,.93))
     figuras.append(('baseline-acuracia',fig))
+    fig, axes = plt.subplots(2, 2, figsize=(8, 8))
+    cmap = sns.light_palette('#0c4a6e', as_cmap=True)
+    for ax, modelo in zip(axes.flatten(), MODELOS):
+        rotulos = np.vectorize(lambda v: f'{v:.1f}'.replace('.', ','))(medias[modelo])
+        sns.heatmap(medias[modelo], annot=rotulos, fmt='', cmap=cmap, cbar=False,
+                    xticklabels=['Neg', 'Neu', 'Pos'], yticklabels=['Neg', 'Neu', 'Pos'],
+                    annot_kws={'fontsize': 11}, linewidths=.5, linecolor='white', ax=ax)
+        kp = pareados.loc[modelo, 'kappa_mean']
+        ax.set_title(f'{modelo}: ' + r'$\kappa_{\mathrm{pred}}$' + f' = {kp:.4f}'.replace('.', ','),
+                     fontsize=11, color='#0c4a6e')
+        ax.set_xlabel(r'Modelo feminino (treinado em $\mathbf{y}_B$)', fontsize=10)
+        ax.set_ylabel(r'Modelo masculino (treinado em $\mathbf{y}_A$)', fontsize=10)
+    fig.suptitle('Matrizes de contingência entre predições pareadas\n(contagem média por célula nos 10 sorteios de folds)',
+                 fontsize=13, color='#0c4a6e')
+    fig.tight_layout()
+    figuras.append(('matrizes-predicoes-media', fig))
     for nome, fig in figuras:
         fig.savefig(OUT / f'{nome}.png',dpi=200)
         fig.savefig(OUT / f'{nome}.svg')
@@ -174,7 +231,7 @@ def analisar():
     manifest = {'python':sys.version,'pandas':pd.__version__,'numpy':np.__version__,
                 'sklearn':sklearn.__version__,'matplotlib':matplotlib.__version__,
                 'entradas_sha256':hashes,
-                'validacoes':'Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; acurácia, F1 e κ entre modelos de cada fold da semente 42 reproduzidos a 1e-12 contra metricas-folds-repeticoes.csv; κ_pred de cada um dos 10 sorteios recalculado de predicoes-repeticoes.csv e conferido a 1e-12 contra metricas-folds-repeticoes.csv, com a média igual a kappa_mean de metricas-modelos-pareados.csv.',
+                'validacoes':'Cobertura 1222/modelo; IDs únicos; folds pareados; rótulos e texto alinhados ao corpus; acurácia, F1 e κ entre modelos de cada fold da semente 42 reproduzidos a 1e-12 contra metricas-folds-repeticoes.csv; κ_pred de cada um dos 10 sorteios recalculado de predicoes-repeticoes.csv e conferido a 1e-12 contra metricas-folds-repeticoes.csv, com a média igual a kappa_mean de metricas-modelos-pareados.csv; matrizes de contingência entre predições somando 1222 em cada sorteio, com a da semente 42 idêntica à de predicoes-completas.csv.',
                 'sintetico':'Acurácia/F1 não recuperáveis dos resumos salvos; nenhum treinamento executado.'}
     (OUT/'verificacao.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf8')
     return tabelas
@@ -244,6 +301,14 @@ O κ_pred de cada sorteio é a média dos cinco κ por fold da tabela acima, rec
 ''')
     table('kappa-pred-por-sorteio')
     table('kappa-pred-limiar-060')
+    md('''## Matrizes de contingência entre predições e V de Cramér nos dez sorteios
+
+Para cada classificador e sorteio, a matriz 3 × 3 cruza a predição do modelo masculino (linhas) com a do feminino (colunas) nas 1.222 frases. A figura mostra a contagem média por célula nos dez sorteios, que mantém N = 1.222. O χ² de independência e o V de Cramér são calculados em cada sorteio, com a mesma fórmula da Fase 2, e resumidos pela média, pela faixa e pelo desvio; os sorteios não são agrupados, porque isso contaria cada frase dez vezes e multiplicaria o N do χ² por dez. A matriz da semente 42 é a mesma de `predicoes-completas.csv` e da figura `matrizes-confusao-modelos.png` da Fase 2; o V e o χ² dela ficam no resumo como referência à qualificação.
+''')
+    pic('matrizes-predicoes-media')
+    table('predicoes-cramer-resumo')
+    table('predicoes-cramer-por-sorteio')
+    table('predicoes-contingencia-media')
     table('metricas-oof-reunidas')
     md('''## Referência cruzada — análise exploratória
 
