@@ -18,6 +18,7 @@ Os notebooks, na raiz do repositório, compõem o fluxo de processamento:
 | 5 | `fase5-analise-de-erro.ipynb` | Análise de erro por frase, cruzando a concordância dos grupos com a dos modelos, sem novos treinamentos. |
 | 6 | `fase6-teste-de-permutacao.ipynb` | Teste de permutação por sorteio de pessoas entre os 46 anotadores. |
 | — | `suplemento-metricas-qualificacao.ipynb` | Métricas complementares a partir das predições salvas (gerado por `suplemento-metricas-qualificacao.py`), sem novos treinamentos. |
+| — | `suplemento-permutacao-dados-reais.ipynb` | Versão reduzida e didática do teste de permutação da Fase 6 (um classificador, um sorteio de *folds*, 99 divisões), com o critério da qualificação aplicado também a divisões sorteadas; não grava nada em `dados/`. |
 
 O diretório `dados/` contém as entradas, os dados intermediários e os resultados versionados: `01-logs-brutos/`, `02-logs-processados/`, `03-resultados-empiricos/`, `04-resultados-sinteticos/`, `05-resultados-gerais/`, `06-suplemento-qualificacao/`, `07-analise-de-erro/`, `08-teste-de-permutacao/` e `09-descritiva-sinteticos/`. O arquivo `mqd-1465.csv` é a entrada original da Fase 1; os cenários sintéticos mantêm os nomes históricos `SynSA-XX.csv`. As saídas dos notebooks podem ser regeneradas pelo fluxo experimental, mas a regeneração **não** é requisito para consultar ou usar os resultados já versionados.
 
