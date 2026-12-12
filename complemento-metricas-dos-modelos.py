@@ -1,4 +1,4 @@
-"""Suplemento independente: somente leitura dos resultados certificados.
+"""Complemento independente: somente leitura dos resultados certificados.
 
 Execute com o Python do projeto. Não treina modelos nem altera as Fases 1–4.
 """
@@ -18,7 +18,7 @@ from scipy.stats import chi2_contingency
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support, f1_score, cohen_kappa_score
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'dados/06-suplemento-qualificacao'
+OUT = ROOT / 'dados/06-complemento-metricas-dos-modelos'
 MODELOS = ['SVM', 'NB', 'RF', 'LR']
 GRUPOS = ['masculino', 'feminino']
 LABELS = [-1, 0, 1]
@@ -296,11 +296,11 @@ def notebook(tabelas):
     def pic(nome):
         code(f"display(Image(filename=str(mod.OUT / '{nome}.png')))",
              [dict(output_type='display_data',metadata={},data={'image/png':base64.b64encode((OUT/f'{nome}.png').read_bytes()).decode()})])
-    md('''# Suplemento para qualificação: acurácia e F1 na MADA
+    md('''# Complemento para qualificação: acurácia e F1 na MADA
 
 **Conclusão:** acurácia e F1 exigem rótulos de referência. Não exigem que esses rótulos sejam uma verdade objetiva incontestável. Aqui, os consensos majoritários de cada grupo são **referências operacionais distintas**. As métricas abaixo medem aderência à fonte anotativa correspondente; não validam o sentimento verdadeiro nem demonstram qual grupo está correto.
 
-Suplemento independente, produzido a partir das predições out-of-fold já salvas, sem novos treinamentos ou alteração dos resultados certificados. As tabelas por modelo e grupo usam o primeiro sorteio de folds (semente 42), o mesmo de `predicoes-completas.csv`; o κ entre modelos por fold traz os dez sorteios. As tabelas e figuras estão incorporadas neste notebook e podem ser consultadas sem executar as células.
+Complemento independente, produzido a partir das predições out-of-fold já salvas, sem novos treinamentos ou alteração dos resultados certificados. As tabelas por modelo e grupo usam o primeiro sorteio de folds (semente 42), o mesmo de `predicoes-completas.csv`; o κ entre modelos por fold traz os dez sorteios. As tabelas e figuras estão incorporadas neste notebook e podem ser consultadas sem executar as células.
 ''')
     md('''## O que a metodologia propõe
 
@@ -311,19 +311,19 @@ Suplemento independente, produzido a partir das predições out-of-fold já salv
 
 **Distinção para a banca:** concordância entre os dois modelos não é acurácia de classificação. As matrizes entre predições da Fase 2 são tabelas de contingência; as métricas de classificação comparam cada predição ao respectivo rótulo anotativo de teste.
 ''')
-    code("from pathlib import Path\nimport importlib.util\nfrom IPython.display import display, Image\nraiz = Path.cwd()\nif not (raiz / 'suplemento-metricas-qualificacao.py').exists():\n    raise FileNotFoundError('Execute este notebook na raiz do repositório mada.')\nspec = importlib.util.spec_from_file_location('suplemento', raiz / 'suplemento-metricas-qualificacao.py')\nmod = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(mod)\ntabelas = mod.analisar()\nprint('Métricas reconstruídas e verificadas; nenhum treinamento executado.')",
+    code("from pathlib import Path\nimport importlib.util\nfrom IPython.display import display, Image\nraiz = Path.cwd()\nif not (raiz / 'complemento-metricas-dos-modelos.py').exists():\n    raise FileNotFoundError('Execute este notebook na raiz do repositório mada.')\nspec = importlib.util.spec_from_file_location('complemento', raiz / 'complemento-metricas-dos-modelos.py')\nmod = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(mod)\ntabelas = mod.analisar()\nprint('Métricas reconstruídas e verificadas; nenhum treinamento executado.')",
          [dict(output_type='stream',name='stdout',text=['Métricas reconstruídas e verificadas; nenhum treinamento executado.\n'])])
     md('''## Tabela principal — média dos cinco folds
 
 Valores entre 0 e 1. **F1 ponderado** é a média dos F1 por classe ponderada pelo suporte no teste, conforme a implementação original; F1 macro atribui o mesmo peso às três classes. DP é desvio-padrão amostral entre folds (ddof=1), não intervalo de confiança. `ganho_acuracia_pp` é a diferença descritiva para o baseline em pontos percentuais.
 
-A acurácia e o F1 ponderado de cada fold foram reconstruídos e comparados a `metricas-folds-repeticoes.csv` (semente 42) com tolerância absoluta de 1e-12. O DP de F1, o F1 macro e o κ entre modelo e referência humana são acréscimos deste suplemento.
+A acurácia e o F1 ponderado de cada fold foram reconstruídos e comparados a `metricas-folds-repeticoes.csv` (semente 42) com tolerância absoluta de 1e-12. O DP de F1, o F1 macro e o κ entre modelo e referência humana são acréscimos deste complemento.
 ''')
     table('resumo-fidelidade-fonte')
     pic('acuracia-f1-fontes')
     md('''## Baseline e limites da interpretação
 
-O baseline sempre prediz a classe majoritária **do treino de cada fold e grupo**, sem acessar os rótulos de teste. Empates são resolvidos pelo menor código de classe. A comparação com o baseline, em acurácia e em F1 ponderado, está na coluna `ganho_acuracia_pp` e nas colunas `baseline_*` da tabela principal. As duas métricas avaliam aspectos distintos da distribuição dos erros e podem levar a conclusões diferentes. São comparações descritivas; não há teste de superioridade neste suplemento.
+O baseline sempre prediz a classe majoritária **do treino de cada fold e grupo**, sem acessar os rótulos de teste. Empates são resolvidos pelo menor código de classe. A comparação com o baseline, em acurácia e em F1 ponderado, está na coluna `ganho_acuracia_pp` e nas colunas `baseline_*` da tabela principal. As duas métricas avaliam aspectos distintos da distribuição dos erros e podem levar a conclusões diferentes. São comparações descritivas; não há teste de superioridade neste complemento.
 
 Uma acurácia próxima de 1/3, isoladamente, não permite concluir desempenho equivalente ao acaso: a distribuição de classes e a regra do baseline precisam ser consideradas. Tampouco a redução de κ prova que os modelos aprenderam diferenças substantivas de perspectiva; erros, instabilidade e distribuições marginais também podem afetar a concordância. As métricas de aderência complementam Δκ e recomendam cautela na interpretação substantiva.
 ''')
@@ -369,7 +369,7 @@ Modelo treinado no grupo masculino avaliado contra a referência feminina e vice
 
 Existem referências sintéticas geradas (`rotulo_masculino` e `rotulo_feminino`), portanto seria possível calcular acurácia/F1 **contra essas referências** durante a avaliação. Entretanto, a função `treinar_e_comparar` da Fase 3 usa as predições transitoriamente e não exporta acurácia/F1 nem predições individuais. Os CSV consolidados de κ, χ² e V de Cramér não determinam essas métricas. **Não disponível não significa zero.**
 
-Este suplemento não inventa valores sintéticos nem refaz os treinamentos. Para obtê-los, seria necessário executar avaliação adicional isolada, preservando parâmetros e verificando κ contra os resultados certificados. Os textos sintéticos são tokens aleatórios gerados sem vínculo semântico com os rótulos: acurácia/F1 nesse experimento seriam um diagnóstico do controle sintético, não evidência de competência em sentimento.
+Este complemento não inventa valores sintéticos nem refaz os treinamentos. Para obtê-los, seria necessário executar avaliação adicional isolada, preservando parâmetros e verificando κ contra os resultados certificados. Os textos sintéticos são tokens aleatórios gerados sem vínculo semântico com os rótulos: acurácia/F1 nesse experimento seriam um diagnóstico do controle sintético, não evidência de competência em sentimento.
 
 ## Conteúdo sugerido para os slides de reserva
 
@@ -383,18 +383,18 @@ Este suplemento não inventa valores sintéticos nem refaz os treinamentos. Para
 
 ## Rastreabilidade e definições
 
-Entradas: `predicoes-completas.csv`, `predicoes-repeticoes.csv`, `metricas-folds-repeticoes.csv`, `metricas-modelos-pareados.csv` e corpus `mqd-1222-majoritarias.csv`. Verificadas cobertura, unicidade, pareamento dos folds, alinhamento de rótulos/textos e reprodução dos valores certificados. Hashes SHA-256 e versões estão em `dados/06-suplemento-qualificacao/verificacao.json`.
+Entradas: `predicoes-completas.csv`, `predicoes-repeticoes.csv`, `metricas-folds-repeticoes.csv`, `metricas-modelos-pareados.csv` e corpus `mqd-1222-majoritarias.csv`. Verificadas cobertura, unicidade, pareamento dos folds, alinhamento de rótulos/textos e reprodução dos valores certificados. Hashes SHA-256 e versões estão em `dados/06-complemento-metricas-dos-modelos/verificacao.json`.
 
 Definições: [acurácia — scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.accuracy_score.html) e [F1 — scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html). Ambos exigem `y_true`; a interpretação da referência depende do desenho do estudo.
 ''')
     doc=dict(nbformat=4,nbformat_minor=5,metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python','version':sys.version.split()[0]}},cells=cells)
     for i,c in enumerate(cells):
-        c['id']=f'suplemento-{i:02d}'
-    (ROOT/'suplemento-metricas-qualificacao.ipynb').write_text(json.dumps(doc,ensure_ascii=False,indent=1),encoding='utf8')
+        c['id']=f'complemento-{i:02d}'
+    (ROOT/'complemento-metricas-dos-modelos.ipynb').write_text(json.dumps(doc,ensure_ascii=False,indent=1),encoding='utf8')
 
 
 if __name__ == '__main__':
     tabelas = analisar()
     notebook(tabelas)
     print(tabelas['resumo-fidelidade-fonte'].to_string(index=False))
-    print('Suplemento gerado; resultados certificados preservados.')
+    print('Complemento gerado; resultados certificados preservados.')

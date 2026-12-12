@@ -17,10 +17,10 @@ Os notebooks, na raiz do repositório, compõem o fluxo de processamento:
 | 4 | `fase4-resultados-gerais.ipynb` | Integração dos resultados das Fases 2 e 3, sem novos treinamentos. |
 | 5 | `fase5-analise-de-erro.ipynb` | Análise de erro por frase, cruzando a concordância dos grupos com a dos modelos, sem novos treinamentos. |
 | 6 | `fase6-teste-de-permutacao.ipynb` | Teste de permutação por sorteio de pessoas entre os 46 anotadores. |
-| — | `suplemento-metricas-qualificacao.ipynb` | Métricas complementares a partir das predições salvas (gerado por `suplemento-metricas-qualificacao.py`), sem novos treinamentos. |
-| — | `suplemento-permutacao-dados-reais.ipynb` | Versão reduzida e didática do teste de permutação da Fase 6 (um classificador, um sorteio de *folds*, 99 divisões), com o critério da qualificação aplicado também a divisões sorteadas; não grava nada em `dados/`. |
+| — | `complemento-metricas-dos-modelos.ipynb` | Métricas complementares a partir das predições salvas (gerado por `complemento-metricas-dos-modelos.py`), sem novos treinamentos. |
+| — | `complemento-permutacao-dados-reais.ipynb` | Versão reduzida e didática do teste de permutação da Fase 6 (um classificador, um sorteio de *folds*, 99 divisões), com o critério da qualificação aplicado também a divisões sorteadas; não grava nada em `dados/`. |
 
-O diretório `dados/` contém as entradas, os dados intermediários e os resultados versionados: `01-logs-brutos/`, `02-logs-processados/`, `03-resultados-empiricos/`, `04-resultados-sinteticos/`, `05-resultados-gerais/`, `06-suplemento-qualificacao/`, `07-analise-de-erro/`, `08-teste-de-permutacao/` e `09-descritiva-sinteticos/`. O arquivo `mqd-1465.csv` é a entrada original da Fase 1; os cenários sintéticos mantêm os nomes históricos `SynSA-XX.csv`. As saídas dos notebooks podem ser regeneradas pelo fluxo experimental, mas a regeneração **não** é requisito para consultar ou usar os resultados já versionados.
+O diretório `dados/` contém as entradas, os dados intermediários e os resultados versionados: `01-logs-brutos/`, `02-logs-processados/`, `03-resultados-empiricos/`, `04-resultados-sinteticos/`, `05-resultados-gerais/`, `06-complemento-metricas-dos-modelos/`, `07-analise-de-erro/`, `08-teste-de-permutacao/` e `09-descritiva-sinteticos/`. O arquivo `mqd-1465.csv` é a entrada original da Fase 1; os cenários sintéticos mantêm os nomes históricos `SynSA-XX.csv`. As saídas dos notebooks podem ser regeneradas pelo fluxo experimental, mas a regeneração **não** é requisito para consultar ou usar os resultados já versionados.
 
 ## Ambiente e instalação
 
@@ -79,7 +79,7 @@ Médias: κ_pred **0,629592** e Δκ **+0,136749**. Os quatro intervalos ficam a
 
 Nenhum classificador passa o limiar, e o Δκ das divisões sorteadas também é positivo. O teste mede a especificidade do recorte por gênero, e não a causa da divergência. A execução anterior, com um único sorteio de *folds* por divisão, está no histórico do repositório (commit `6f6f692`) e não é a fonte destes números.
 
-**Suplemento.** A partir das predições salvas, sem novos treinamentos, `dados/06-suplemento-qualificacao/` traz o desempenho de cada modelo contra os rótulos do próprio grupo, por gênero e por *fold* (semente 42 e os 10 sorteios), o κ entre os modelos por *fold*, o κ_pred de cada sorteio diante da fronteira de 0,60 de Landis e Koch, e as matrizes de contingência entre predições com o χ² e o V de Cramér nos 10 sorteios.
+**Complemento.** A partir das predições salvas, sem novos treinamentos, `dados/06-complemento-metricas-dos-modelos/` traz o desempenho de cada modelo contra os rótulos do próprio grupo, por gênero e por *fold* (semente 42 e os 10 sorteios), o κ entre os modelos por *fold*, o κ_pred de cada sorteio diante da fronteira de 0,60 de Landis e Koch, e as matrizes de contingência entre predições com o χ² e o V de Cramér nos 10 sorteios.
 
 **Versão qualificada.** Com a base desalinhada e um único sorteio, a versão qualificada registrava κ_anot = 0,766397 e Δκ de 0,288793 (SVM), 0,298398 (NB), 0,264483 (RF) e 0,252425 (LR). Esses valores ficam aqui só como registro; não são resultados vigentes.
 
